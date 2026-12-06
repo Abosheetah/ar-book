@@ -49,6 +49,216 @@
           "type": "slide",
           "duration": 500
         }
+      },
+      "sprite": {
+        "src": "assets/media/sprites/demo-cat.png",
+        "size": 0.16,
+        "position": [
+          -0.2,
+          -0.4,
+          0.03
+        ],
+        "anchorBottom": true,
+        "idle": {
+          "type": "breathe",
+          "amplitude": 0.04,
+          "speed": 0.9
+        }
+      },
+      "text": [
+        "مرحبًا! أنا القطة اللي بتحب تقرا.",
+        "قرّب الكاميرا وخلي الصفحة في النور."
+      ],
+      "textStyle": {
+        "charsPerSecond": 18,
+        "holdMs": 2600,
+        "panel": {
+          "width": 0.5,
+          "position": [
+            0,
+            -0.52,
+            0.12
+          ]
+        }
+      },
+      "audio": "assets/media/audio/demo-cat.wav",
+      "rig": {
+        "cycleMs": 4200,
+        "canvas": [
+          540,
+          605
+        ],
+        "size": [
+          0.126,
+          0.141
+        ],
+        "origin": [
+          -0.203,
+          -0.529
+        ],
+        "parts": [
+          {
+            "id": "tail",
+            "src": "assets/media/rigs/demo-cat/tail.png",
+            "size": 0.126,
+            "pivot": [
+              110,
+              510
+            ],
+            "z": 0.001
+          },
+          {
+            "id": "body",
+            "src": "assets/media/rigs/demo-cat/body.png",
+            "size": 0.126,
+            "pivot": [
+              270,
+              302
+            ],
+            "z": 0.002
+          },
+          {
+            "id": "book",
+            "src": "assets/media/rigs/demo-cat/book.png",
+            "size": 0.126,
+            "pivot": [
+              275,
+              460
+            ],
+            "z": 0.003
+          },
+          {
+            "id": "arm_left",
+            "src": "assets/media/rigs/demo-cat/arm_left.png",
+            "size": 0.126,
+            "pivot": [
+              160,
+              480
+            ],
+            "z": 0.004
+          },
+          {
+            "id": "arm_right",
+            "src": "assets/media/rigs/demo-cat/arm_right.png",
+            "size": 0.126,
+            "pivot": [
+              380,
+              480
+            ],
+            "z": 0.005
+          },
+          {
+            "id": "head",
+            "src": "assets/media/rigs/demo-cat/head.png",
+            "size": 0.126,
+            "pivot": [
+              275,
+              350
+            ],
+            "z": 0.006
+          },
+          {
+            "id": "eyes_open",
+            "src": "assets/media/rigs/demo-cat/eyes_open.png",
+            "size": 0.126,
+            "pivot": [
+              275,
+              330
+            ],
+            "z": 0.007
+          }
+        ],
+        "clips": [
+          {
+            "name": "breathe",
+            "loop": true,
+            "tracks": [
+              {
+                "part": "body",
+                "property": "scale",
+                "from": [
+                  1,
+                  1,
+                  1
+                ],
+                "to": [
+                  1,
+                  1.02,
+                  1
+                ],
+                "dur": 2400,
+                "dir": "alternate"
+              }
+            ]
+          },
+          {
+            "name": "headTurn",
+            "loop": true,
+            "tracks": [
+              {
+                "part": "head",
+                "property": "rotation",
+                "from": [
+                  0,
+                  0,
+                  -5
+                ],
+                "to": [
+                  0,
+                  0,
+                  5
+                ],
+                "dur": 1800,
+                "dir": "alternate"
+              }
+            ]
+          },
+          {
+            "name": "pageFlip",
+            "loop": false,
+            "tracks": [
+              {
+                "part": "arm_right",
+                "property": "rotation",
+                "from": [
+                  0,
+                  0,
+                  0
+                ],
+                "to": [
+                  0,
+                  0,
+                  -22
+                ],
+                "dur": 500,
+                "dir": "normal",
+                "loop": false
+              }
+            ]
+          },
+          {
+            "name": "bookTilt",
+            "loop": true,
+            "tracks": [
+              {
+                "part": "book",
+                "property": "rotation",
+                "from": [
+                  0,
+                  0,
+                  -2
+                ],
+                "to": [
+                  0,
+                  0,
+                  2
+                ],
+                "dur": 1600,
+                "dir": "alternate"
+              }
+            ]
+          }
+        ]
       }
     },
     {
