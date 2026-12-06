@@ -1,5 +1,5 @@
 /* service worker — يخلي التطبيق يفتح بعد أول تحميل حتى من غير نت */
-var VERSION = 'ar-book-v7';
+var VERSION = 'ar-book-v8';
 
 var ASSETS = [
   './',

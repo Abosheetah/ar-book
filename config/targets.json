@@ -485,137 +485,137 @@
    "animals": [
     {
      "name": "rabbit",
-     "src": "assets/media/animals/rabbit.png",
-     "aspect": 1.0597,
-     "size": 0.0601,
+     "src": "assets/media/animals/print/rabbit.png",
+     "aspect": 1.0615,
+     "size": 0.0584,
      "position": [
       -0.1229,
       0.0461,
-      0.045
+      0.004
      ],
      "motion": {
       "type": "hop",
-      "amp": 0.012,
-      "speed": 1.4
+      "amp": 0.005,
+      "speed": 1.3
      },
      "level": 1
     },
     {
      "name": "deer",
-     "src": "assets/media/animals/deer.png",
-     "aspect": 0.7684,
-     "size": 0.0618,
+     "src": "assets/media/animals/print/deer.png",
+     "aspect": 0.7634,
+     "size": 0.0601,
      "position": [
       0.0083,
       0.0588,
-      0.045
+      0.004
      ],
      "motion": {
       "type": "walk",
-      "amp": 0.01,
+      "amp": 0.006,
       "speed": 0.8
      },
      "level": 1
     },
     {
      "name": "mouse",
-     "src": "assets/media/animals/mouse.png",
+     "src": "assets/media/animals/print/mouse.png",
      "aspect": 1.0,
-     "size": 0.0398,
+     "size": 0.0381,
      "position": [
       0.065,
       0.0631,
-      0.045
+      0.004
      ],
      "motion": {
       "type": "run",
-      "amp": 0.012,
-      "speed": 1.8
+      "amp": 0.006,
+      "speed": 1.7
      },
      "level": 1
     },
     {
      "name": "hopper",
-     "src": "assets/media/animals/hopper.png",
-     "aspect": 1.931,
-     "size": 0.0474,
+     "src": "assets/media/animals/print/hopper.png",
+     "aspect": 2.0,
+     "size": 0.0457,
      "position": [
       -0.0582,
       0.0834,
-      0.045
+      0.004
      ],
      "motion": {
       "type": "hop",
-      "amp": 0.01,
+      "amp": 0.005,
       "speed": 1.6
      },
      "level": 1
     },
     {
      "name": "snake",
-     "src": "assets/media/animals/snake.png",
-     "aspect": 1.5405,
-     "size": 0.0482,
+     "src": "assets/media/animals/print/snake.png",
+     "aspect": 1.5714,
+     "size": 0.0466,
      "position": [
       -0.0789,
       0.1604,
-      0.045
+      0.004
      ],
      "motion": {
       "type": "slither",
-      "amp": 4,
-      "speed": 1.2
+      "amp": 2,
+      "speed": 1.1
      },
      "level": 2
     },
     {
      "name": "fox",
-     "src": "assets/media/animals/fox.png",
+     "src": "assets/media/animals/print/fox.png",
      "aspect": 1.0,
-     "size": 0.0525,
+     "size": 0.0508,
      "position": [
       0.0121,
       0.171,
-      0.045
+      0.004
      ],
      "motion": {
       "type": "run",
-      "amp": 0.01,
+      "amp": 0.005,
       "speed": 1.2
      },
      "level": 2
     },
     {
      "name": "bird",
-     "src": "assets/media/animals/bird.png",
-     "aspect": 1.119,
-     "size": 0.0398,
+     "src": "assets/media/animals/print/bird.png",
+     "aspect": 1.125,
+     "size": 0.0381,
      "position": [
       -0.0239,
       0.1921,
-      0.045
+      0.004
      ],
      "motion": {
       "type": "flap",
-      "amp": 0.05,
-      "speed": 1.6
+      "amp": 0.03,
+      "speed": 1.5
      },
      "level": 2
     },
     {
      "name": "eagle",
-     "src": "assets/media/animals/eagle.png",
-     "aspect": 1.6167,
-     "size": 0.0821,
+     "src": "assets/media/animals/print/eagle.png",
+     "aspect": 1.6379,
+     "size": 0.0804,
      "position": [
       -0.0239,
       0.2463,
-      0.045
+      0.004
      ],
      "motion": {
       "type": "flap",
-      "amp": 0.04,
-      "speed": 1.1
+      "amp": 0.025,
+      "speed": 1.0
      },
      "level": 3
     }
@@ -629,7 +629,8 @@
     "y0": -0.0195,
     "y1": 0.2218,
     "width": 0.028,
-    "height": 0.07
+    "height": 0.07,
+    "z": 0.008
    }
   }
  ],

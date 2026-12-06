@@ -599,7 +599,7 @@
       if ((t.hotspots || []).length > 1 && t.energyArrow !== false) {
         assets += '<img id="etex-' + ti + '" src="' + (ea.src || 'assets/media/ui/energy-arrow.png') + '" crossorigin="anonymous">';
         inner += '<a-plane id="energy-' + ti + '" width="' + ea.width + '" height="' + ea.height + '"' +
-                 ' position="' + vec([ea.x, ea.y0, 0.06]) + '" visible="false"' +
+                 ' position="' + vec([ea.x, ea.y0, ea.z === undefined ? 0.06 : ea.z]) + '" visible="false"' +
                  ' material="shader: flat; transparent: true; opacity: 0.95; side: double; alphaTest: 0.03; depthWrite: false; depthTest: false; src: #etex-' + ti + '"></a-plane>';
       }
 
@@ -1245,6 +1245,7 @@
       if (!a.paused) { try { a.pause(); } catch (e) {} }
     });
     state.currentAudioSrc = null;
+    setSoundBadge(false);
   }
 
   function playSequence(list) {
@@ -1279,7 +1280,8 @@
       a.currentTime = 0;
       a.loop = !!loop;
       var p = a.play();
-      if (p && p.catch) p.catch(function (err) { console.warn('[AR] المتصفح منع تشغيل الصوت (' + err.name + ') — دوس على زرار «شغّل الصوت» تاني.'); });
+      if (p && p.then) p.then(function () { showSoundBar(false); setSoundBadge(true); })
+        .catch(function (err) { console.warn('[AR] المتصفح منع تشغيل الصوت (' + err.name + ')'); showSoundBar(true); setSoundBadge(false); });
       state.currentAudioSrc = src;
     } catch (e) { console.warn('[AR] الصوت: ' + e.message); }
   }
@@ -1298,19 +1300,48 @@
     playAudio(src, (slide && slide.audio) ? slide.audioLoop : t.audioLoop);
   }
 
+  var SILENT_WAV = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAgD4AAAB9AAACABAAZGF0YQAAAAA=';
+
   function unlockAudio() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) {
+        if (!state.actx) state.actx = new AC();
+        if (state.actx.state === 'suspended') state.actx.resume();
+        var o = state.actx.createOscillator(), g = state.actx.createGain();
+        g.gain.value = 0.0001;
+        o.connect(g); g.connect(state.actx.destination);
+        o.start(); o.stop(state.actx.currentTime + 0.02);
+      }
+    } catch (e) {}
+    try {
+      if (!state.unlockEl) { state.unlockEl = new Audio(SILENT_WAV); }
+      state.unlockEl.volume = 0.01;
+      var up = state.unlockEl.play();
+      if (up && up.then) up.then(function () { try { state.unlockEl.pause(); } catch (e) {} }).catch(function () {});
+    } catch (e) {}
     collectAudioSrcs().forEach(function (src) {
       var a = audioFor(src);
       if (!a) return;
       try {
-        a.muted = true;
+        a.volume = 0.01;
         var p = a.play();
         if (p && p.then) {
-          p.then(function () { a.pause(); a.currentTime = 0; a.muted = false; })
-           .catch(function () { a.muted = false; });
-        } else { a.pause(); a.muted = false; }
-      } catch (e) { a.muted = false; }
+          p.then(function () { a.pause(); a.currentTime = 0; a.volume = 1; })
+           .catch(function () { a.volume = 1; });
+        } else { a.pause(); a.volume = 1; }
+      } catch (e) { a.volume = 1; }
     });
+  }
+
+  function showSoundBar(on) {
+    var b = byId('soundBar');
+    if (b) b.classList.toggle('hidden', !on);
+  }
+
+  function setSoundBadge(on) {
+    var b = byId('soundBadge');
+    if (b) b.classList.toggle('hidden', !on);
   }
 
   function updateSoundButtons() {
@@ -1333,6 +1364,14 @@
   }
 
   function bindSound() {
+    var sbb = byId('soundBarBtn');
+    if (sbb) sbb.addEventListener('click', function () {
+      unlockAudio(); showSoundBar(false);
+      if (state.seq && state.seq.t && state.seq.active) {
+        var st = state.seq.t.hotspots[state.seq.i];
+        if (st && st.audio) playAudio(st.audio, false);
+      }
+    });
     var sb = byId('soundBtn');
     if (sb) sb.addEventListener('click', function () { setSoundOn(!state.soundOn); });
     var ps = byId('panelSound');
@@ -1400,9 +1439,9 @@
     if (!on) { elx.setAttribute('visible', false); state.energyOn = false; return; }
     var ea = t.energyArrow || { x: -0.225, y0: -0.025, y1: 0.20 };
     elx.setAttribute('visible', true);
-    elx.setAttribute('position', vec([ea.x, ea.y0, 0.06]));
+    elx.setAttribute('position', vec([ea.x, ea.y0, ea.z === undefined ? 0.06 : ea.z]));
     elx.setAttribute('animation__energy',
-      'property: position; from: ' + vec([ea.x, ea.y0, 0.06]) + '; to: ' + vec([ea.x, ea.y1, 0.06]) +
+      'property: position; from: ' + vec([ea.x, ea.y0, ea.z === undefined ? 0.06 : ea.z]) + '; to: ' + vec([ea.x, ea.y1, ea.z === undefined ? 0.06 : ea.z]) +
       '; dur: 2600; loop: true; easing: linear');
     state.energyOn = true;
   }
