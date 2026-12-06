@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#070d16" />
+<title>الكتاب في الواقع المعزز</title>
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/app.css" />
+<link rel="icon" href="assets/icon-192.png" />
+<link rel="apple-touch-icon" href="assets/icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="كتاب AR" />
+<meta name="mobile-web-app-capable" content="yes" />
+<script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+</head>
+<body>
+
+<div id="stage"></div>
+
+<div id="intro" class="overlay">
+  <div class="sheet">
+    <span class="badge">واقع معزز</span>
+    <h1 id="appTitle">الكتاب في الواقع المعزز</h1>
+    <p id="appSubtitle">وجّه كاميرا الموبايل على المكان المحدد في الكتاب، وهتظهر لك الصور والتلميحات.</p>
+    <button id="startBtn" class="primary" disabled>بنجهّز…</button>
+    <button id="helpBtn" class="ghost">إزاي أضيف صفحة من كتابي؟</button>
+    <button id="installBtn" class="ghost hidden">ثبّت التطبيق على الشاشة الرئيسية</button>
+    <p class="tiny">الكاميرا بتشتغل من المتصفح بس، ومفيش صور بتترفع على أي سيرفر.</p>
+    <div id="introStatus" class="status"></div>
+  </div>
+</div>
+
+<div id="scanHint" class="scan-hint hidden">
+  <div class="scan-box"><span></span></div>
+  <p>وجّه الكاميرا على المكان المحدد في الكتاب</p>
+</div>
+
+<div id="panel" class="panel hidden">
+  <button id="panelClose" class="icon-btn" aria-label="إغلاق">&times;</button>
+  <h2 id="panelTitle"></h2>
+  <p id="panelCaption" class="caption-line"></p>
+  <div class="dots" id="dots"></div>
+  <p id="hintLine" class="hint-line"></p>
+  <div class="row">
+    <button id="nextBtn" class="primary small">الصورة اللي بعدها</button>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

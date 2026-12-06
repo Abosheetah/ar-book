@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>دليل الاستخدام — الكتاب في الواقع المعزز</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root{--bg:#070d16;--card:#101c2e;--ink:#eaf2fb;--muted:#9fb3c8;--accent:#22d3a6;--accent2:#38bdf8}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo","Noto Sans Arabic",Tahoma,sans-serif;line-height:1.9}
+  header{padding:26px 18px 18px;background:radial-gradient(120% 100% at 50% 0%,#12253b,#070d16);border-bottom:1px solid rgba(56,189,248,.18)}
+  header h1{margin:0 0 6px;font-size:24px}
+  header p{margin:0;color:var(--muted);font-size:15px}
+  main{max-width:760px;margin:0 auto;padding:18px 16px 60px}
+  section{background:var(--card);border:1px solid rgba(56,189,248,.14);border-radius:18px;padding:18px;margin:0 0 16px}
+  h2{font-size:19px;margin:0 0 10px;color:var(--accent)}
+  h3{font-size:16px;margin:16px 0 6px;color:var(--accent2)}
+  p,li{font-size:15px;color:#dbe8f5}
+  ol,ul{padding-inline-start:22px;margin:8px 0}
+  li{margin-bottom:6px}
+  code{background:#0a1524;border:1px solid rgba(56,189,248,.2);border-radius:6px;padding:1px 6px;font-size:13px;direction:ltr;display:inline-block}
+  pre{background:#0a1524;border:1px solid rgba(56,189,248,.2);border-radius:12px;padding:12px;overflow:auto;direction:ltr;text-align:left;font-size:13px;line-height:1.6}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+  th,td{border-bottom:1px solid rgba(255,255,255,.08);padding:8px 6px;text-align:right;vertical-align:top}
+  th{color:var(--accent2);font-weight:700}
+  a{color:var(--accent2)}
+  .note{border-inline-start:3px solid var(--accent);background:rgba(34,211,166,.08);padding:10px 12px;border-radius:12px;font-size:14px}
+  .warn{border-inline-start:3px solid #fbbf24;background:rgba(251,191,36,.08);padding:10px 12px;border-radius:12px;font-size:14px}
+  .back{display:inline-block;margin-top:8px;color:var(--accent);text-decoration:none;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <h1>دليل الاستخدام</h1>
+  <p>إزاي تحوّل أي صفحة في كتابك لتجربة واقع معزز، وإزاي تثبّت التطبيق على موبايلك.</p>
+</header>
+<main>
+
+<section>
+  <h2>١) جرّب الأول</h2>
+  <ol>
+    <li>افتح صورة الصفحة التجريبية <code>demo/target-page.png</code> على شاشة تانية (لابتوب أو موبايل تاني)، أو اطبعها.</li>
+    <li>افتح لينك التطبيق من متصفح موبايلك واضغط <b>ابدأ الكاميرا</b>، ووافق على إذن الكاميرا.</li>
+    <li>وجّه الكاميرا على الصفحة التجريبية. أول ما يتعرّف عليها هتطلع الصور مجسّمة فوق الصفحة، والتلميح الأول يظهر في بانل تحتها.</li>
+  </ol>
+  <div class="note">لو مفيش حاجة ظهرت: قرّب الكاميرا، ثبّت إيدك، وتأكد إن الصفحة كلها في الكادر وإضاءتها كويسة.</div>
+</section>
+
+<section>
+  <h2>٢) ثبّت التطبيق على الشاشة الرئيسية</h2>
+  <h3>أندرويد (Chrome)</h3>
+  <ul>
+    <li>افتح اللينك، وهتلاقي زر <b>ثبّت التطبيق على الشاشة الرئيسية</b> جوه الصفحة. لو مش ظاهر: قائمة المتصفح (⋮) ← «إضافة إلى الشاشة الرئيسية».</li>
+  </ul>
+  <h3>آيفون (Safari)</h3>
+  <ul>
+    <li>زر المشاركة ⬆️ ← «إضافة إلى الشاشة الرئيسية» ← إضافة.</li>
+  </ul>
+  <p>بعد التثبيت بيفتح ملء الشاشة بأيقونته زي أي تطبيق، وبيشتغل من غير نت بعد أول تحميل.</p>
+</section>
+
+<section>
+  <h2>٣) أضف صفحة من كتابك</h2>
+  <h3>الخطوة ١: صورة الصفحة</h3>
+  <ul>
+    <li><b>بكاميرا الموبايل:</b> صوّر الصفحة وهي مفرودة، بإضاءة قوية من غير لمعة، والكاميرا عمودية على الورق. قصّ الصفحة بس.</li>
+    <li><b>من PDF:</b> استخدم السكربت:</li>
+  </ul>
+  <pre>node tools/pdf-page.mjs كتاب.pdf 14</pre>
+  <p>بيطلّع <code>assets/targets/page-14.png</code> بدقة 300 DPI، ونسخة مضغوطة <code>page-14.jpg</code> لو الحجم كبير. ولو مش عارف رقم الصفحة:</p>
+  <pre>node tools/pdf-page.mjs كتاب.pdf scan "دورة الماء"</pre>
+  <p>بيرجّع أرقام الصفحات اللي فيها الكلام ده.</p>
+
+  <h3>الخطوة ٢: حوّلها لهدف (ملف .mind)</h3>
+  <ol>
+    <li>افتح <a href="https://hiukim.github.io/mind-ar-js-doc/tools/compile" target="_blank" rel="noopener">مُجمِّع صور MindAR</a>.</li>
+    <li>ارفع صورة الصفحة (أو كل صفحات الدرس مرة واحدة، بالترتيب).</li>
+    <li>اضغط Compile ونزّل الملف، وسمّيه <code>book.mind</code>، وحطّه في <code>assets/targets/</code> بدل القديم.</li>
+  </ol>
+  <div class="warn">ترتيب الصور في المُجمِّع هو نفسه <code>targetIndex</code> في الإعدادات: أول صورة = 0، التانية = 1، وهكذا. لو الترتيب اتغيّر، الصور هتظهر على الصفحات الغلط.</div>
+
+  <h3>الخطوة ٣: صور العرض</h3>
+  <p>اعمل فولدر جديد تحت <code>assets/media/</code> (مثلاً <code>assets/media/lesson-1/</code>) وحط فيه الصور اللي عايزها تطلع فوق الصفحة. صور أفقية (نسبة ٣:٢ أو ١٦:٩) بتطلع أحلى.</p>
+
+  <h3>الخطوة ٤: الإعدادات</h3>
+  <p>افتح <code>config/targets.json</code> وضيف هدف جديد:</p>
+  <pre>{
+  "targetIndex": 0,
+  "title": "الدرس الأول — صفحة 14",
+  "holdMs": 4200,
+  "autoPlay": true,
+  "hintsPanel": {
+    "width": 0.50,
+    "position": [0, -0.16, 0.10],
+    "enter": { "type": "pop", "duration": 500 }
+  },
+  "slides": [
+    {
+      "type": "image",
+      "src": "assets/media/lesson-1/01.png",
+      "caption": "الخطوة الأولى",
+      "size": 0.55,
+      "position": [0, 0.22, 0.07],
+      "rotation": [0, 0, 0],
+      "enter": { "type": "pop", "duration": 650 },
+      "idle": { "type": "float", "amplitude": 0.02, "speed": 1 },
+      "hints": [
+        "التلميح الأول",
+        "التلميح التاني"
+      ]
+    }
+  ]
+}</pre>
+
+  <h3>الخطوة ٥: ارفع على جيت هاب</h3>
+  <ol>
+    <li>من صفحة الريبو على الموبايل: <b>Add file ← Upload files</b>.</li>
+    <li>اختار الصور وملف <code>book.mind</code> (ولو عدّلت الإعدادات ارفعها كمان).</li>
+    <li><b>Commit changes</b>، واستنى دقيقة، واعمل تحديث للصفحة مرتين.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>٤) ظبّط الحركة والتلميحات</h2>
+  <table>
+    <tr><th>الحقل</th><th>وظيفته</th></tr>
+    <tr><td><code>size</code></td><td>حجم الصورة فوق الصفحة (1 = عرض الصفحة كامل)</td></tr>
+    <tr><td><code>position</code></td><td>المكان <code>[يمين/شمال، فوق/تحت، عمق]</code></td></tr>
+    <tr><td><code>rotation</code></td><td>الدوران بالدرجات <code>[x, y, z]</code></td></tr>
+    <tr><td><code>enter.type</code></td><td><code>pop</code> تكبير بارتداد · <code>flip</code> دوران · <code>slide</code> دخول من العمق · <code>fade</code> ظهور ناعم</td></tr>
+    <tr><td><code>enter.duration</code></td><td>مدة الحركة بالمللي ثانية</td></tr>
+    <tr><td><code>enter.delay</code></td><td>تأخير قبل الحركة</td></tr>
+    <tr><td><code>idle.type</code></td><td><code>float</code> طفو · <code>spin</code> دوران مستمر · <code>pulse</code> نبض · <code>none</code> سكون</td></tr>
+    <tr><td><code>idle.speed</code></td><td>سرعة الحركة المستمرة (2 = أسرع)</td></tr>
+    <tr><td><code>hints</code></td><td>تلميحات الصورة، بتظهر واحدة ورا التانية في بانل ثلاثي الأبعاد</td></tr>
+    <tr><td><code>holdMs</code></td><td>كل قد إيه تتبدّل الصورة اللي بعدها</td></tr>
+  </table>
+  <div class="note">عايز مجسم 3D بدل صورة؟ خلّي <code>"type": "model"</code> وحط مسار ملف <code>.glb</code> في <code>src</code>. نفس الحقول بتشتغل.</div>
+</section>
+
+<section>
+  <h2>٥) أكتر من صفحة في نفس المشروع</h2>
+  <p>ضيف كائن جديد في <code>targets</code> لكل صفحة، وكل واحد ليه <code>targetIndex</code> مختلف (بيطابق ترتيب الصور في ملف <code>.mind</code>):</p>
+  <pre>"targets": [
+  { "targetIndex": 0, "title": "الدرس الأول", "slides": [ ... ] },
+  { "targetIndex": 1, "title": "الدرس الثاني", "slides": [ ... ] }
+]</pre>
+</section>
+
+<section>
+  <h2>٦) نسخة APK (اختياري)</h2>
+  <p>الـPWA هي الخيار الأول. لو محتاج APK حقيقي (مثلاً لتوزيعه على طلبة):</p>
+  <ol>
+    <li>على جيت هاب: تبويب <b>Actions</b> ← <b>build-apk</b> ← <b>Run workflow</b>.</li>
+    <li>استنى ٢-٣ دقايق، ونزّل الـAPK من <b>Artifacts</b> في آخر تشغيل.</li>
+  </ol>
+  <p>الـAPK بيحمّل نفس الصفحة من اللينك، وأي تحديث في الموقع بيظهر فيه على طول من غير ما تعيد بناءه. صلاحية الكاميرا متظبّطة في المانيفست ومتعالجة جوه الـWebView.</p>
+</section>
+
+<section>
+  <h2>٧) مشاكل شائعة</h2>
+  <table>
+    <tr><th>المشكلة</th><th>الحل</th></tr>
+    <tr><td>الكاميرا مش بتفتح</td><td>اتأكد إن اللينك https، ووافقت على الإذن، ومفيش تطبيق تاني بيستخدم الكاميرا</td></tr>
+    <tr><td>الصفحة مش بتتعرّف</td><td>صوّرها تاني بإضاءة أحسن ومن غير لمعة، واعمل ملف <code>.mind</code> جديد</td></tr>
+    <tr><td>الصور في مكان غلط</td><td>ظبّط <code>position</code> و<code>size</code></td></tr>
+    <tr><td>الصور مش ظاهرة</td><td>اتأكد إن ترتيب الصور في المُجمِّع = <code>targetIndex</code>، وإن مسار <code>src</code> صح</td></tr>
+    <tr><td>التحديث مش بيظهر</td><td>اعمل تحديث للصفحة مرتين، أو اقفل التطبيق وافتحه تاني</td></tr>
+  </table>
+</section>
+
+<a class="back" href="../index.html">← رجوع للتطبيق</a>
+</main>
+</body>
+</html>
