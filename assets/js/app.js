@@ -266,6 +266,14 @@
       t.textStyle.panel.width = num(t.textStyle.panel.width, 0.62);
       t.textStyle.panel.position = t.textStyle.panel.position || [0, 0.32, 0.10];
       t.textStyle.panel.enter = t.textStyle.panel.enter || { type: 'slide', duration: 500 };
+      if (t.rig && t.rig.parts && t.rig.parts.length) {
+        t.rig.parts.forEach(function (rp) {
+          rp.size = num(rp.size, 0.3);
+          rp.position = rp.position || [0, 0, 0.05];
+          rp.rotation = rp.rotation || [0, 0, 0];
+        });
+        t.rig.cycleMs = num(t.rig.cycleMs, 4500);
+      }
       if (t.sprite) {
         t.sprite.size = num(t.sprite.size, 0.6);
         t.sprite.position = t.sprite.position || [0, 0, 0.06];
@@ -284,6 +292,16 @@
   function preloadImages(targets) {
     var jobs = [];
     targets.forEach(function (t) {
+      if (t.rig && t.rig.parts) {
+        t.rig.parts.forEach(function (rp) {
+          jobs.push(new Promise(function (resolve) {
+            var ri = new Image();
+            ri.onload = function () { rp.aspect = ri.naturalWidth / Math.max(1, ri.naturalHeight); resolve(); };
+            ri.onerror = function () { resolve(); };
+            ri.src = rp.src;
+          }));
+        });
+      }
       if (t.sprite && t.sprite.src) {
         jobs.push(new Promise(function (resolve) {
           var si = new Image();
@@ -376,6 +394,11 @@
     el.startBtn.textContent = 'ابدأ الكاميرا';
     el.startBtn.disabled = false;
     el.startBtn.addEventListener('click', startAR);
+    state.scanTipTimer = setTimeout(function () {
+      if (state.foundAny) return;
+      var p = el.scanHint && el.scanHint.querySelector('p');
+      if (p) p.innerHTML = 'لسه مش شايف الهدف. قرّب أو ابعد الكاميرا شوية، ونوّر الورقة كويس، وثبّت الموبايل ثانية.';
+    }, 12000);
     el.helpBtn.addEventListener('click', function () { window.open('docs/add-target.html', '_blank'); });
     bindPanel();
     bindSound();
@@ -401,6 +424,23 @@
     state.targets.forEach(function (t) {
       var ti = t.targetIndex;
       var inner = '';
+
+      if (t.rig && t.rig.parts && t.rig.parts.length) {
+        t.rig.parts.forEach(function (rp, k) {
+          var ph = rp.size / (rp.aspect || 1);
+          assets += '<img id="rtex-' + ti + '-' + k + '" src="' + rp.src + '" crossorigin="anonymous">';
+          inner +=
+            '<a-plane id="rig-' + ti + '-' + rp.id + '"' +
+            ' width="' + rp.size + '" height="' + ph + '"' +
+            ' position="' + vec(rp.position) + '" rotation="' + vec(rp.rotation) + '"' +
+            ' visible="false"' +
+            ' material="shader: flat; transparent: true; opacity: 0; side: double; alphaTest: 0.04; depthWrite: false; src: #rtex-' + ti + '-' + k + '">' +
+            '</a-plane>';
+        });
+        inner += '<a-entity id="ctext-' + ti + '" billboard position="' + vec(t.textStyle.panel.position) + '" visible="false"></a-entity>';
+        anchors += '<a-entity id="anchor-' + ti + '" mindar-image-target="targetIndex: ' + ti + '">' + inner + '</a-entity>';
+        return;
+      }
 
       if (t.kind === 'character') {
         if (t.sprite && t.sprite.src) {
@@ -754,6 +794,60 @@
 
   /* ================= أهداف الشخصيات ================= */
 
+  function playClip(t, name) {
+    var clips = (t.rig && t.rig.clips) || [];
+    if (!clips.length) return;
+    var clip = null;
+    clips.forEach(function (c) { if (c.name === name) clip = c; });
+    if (!clip) clip = clips[0];
+    (clip.tracks || []).forEach(function (tr) {
+      var elx = byId('rig-' + t.targetIndex + '-' + tr.part);
+      if (!elx) return;
+      var prop = tr.property || 'rotation';
+      var fmt = function (v) {
+        return prop === 'rotation' ? vec(v.map(function (x) { return x * DEG; })) : vec(v);
+      };
+      elx.setAttribute('animation__clip',
+        'property: ' + prop +
+        '; from: ' + fmt(tr.from || [0, 0, 0]) +
+        '; to: ' + fmt(tr.to || [0, 0, 0]) +
+        '; dur: ' + num(tr.dur, 900) +
+        '; delay: ' + num(tr.delay, 0) +
+        '; dir: ' + (tr.dir || 'alternate') +
+        '; loop: ' + (tr.loop === false ? 'false' : 'true') +
+        '; easing: ' + (tr.easing || 'easeInOutSine'));
+    });
+    state.clipName = clip.name;
+  }
+
+  function cycleClips(t) {
+    clearInterval(state.clipTimer);
+    var clips = (t.rig && t.rig.clips) || [];
+    if (clips.length < 2) return;
+    var i = 0;
+    state.clipTimer = setInterval(function () {
+      i = (i + 1) % clips.length;
+      playClip(t, clips[i].name);
+    }, t.rig.cycleMs);
+  }
+
+  function showRig(t) {
+    (t.rig.parts || []).forEach(function (rp, k) {
+      var elx = byId('rig-' + t.targetIndex + '-' + rp.id);
+      if (!elx) return;
+      elx.setAttribute('visible', true);
+      var node = elx.object3D;
+      node.userData.basePosition = new AFRAME.THREE.Vector3(rp.position[0], rp.position[1], rp.position[2]);
+      node.userData.baseRotation = new AFRAME.THREE.Vector3(rp.rotation[0] * DEG, rp.rotation[1] * DEG, rp.rotation[2] * DEG);
+      node.userData.baseScale = new AFRAME.THREE.Vector3(1, 1, 1);
+      node.position.set(rp.position[0], rp.position[1], rp.position[2]);
+      node.rotation.set(rp.rotation[0] * DEG, rp.rotation[1] * DEG, rp.rotation[2] * DEG);
+      runEnter(elx, { enter: { type: 'pop', duration: 520, delay: 70 * k } });
+    });
+    playClip(t, null);
+    cycleClips(t);
+  }
+
   function charSprite(t) {
     var sp = byId('char-' + t.targetIndex);
     if (!sp) return;
@@ -975,7 +1069,14 @@
     if (!same || !quick) {
       state.current = { target: t, index: 0, hint: 0 };
       byId('panelTitle').textContent = t.title || '';
-      if (t.kind === 'character') {
+      if (t.rig && t.rig.parts && t.rig.parts.length) {
+        showRig(t);
+        startTypewriter(t);
+        var rcap = byId('panelCaption');
+        if (rcap) rcap.textContent = '';
+        byId('dots').innerHTML = '';
+        byId('nextBtn').style.display = 'none';
+      } else if (t.kind === 'character') {
         charSprite(t);
         startTypewriter(t);
         var cap = byId('panelCaption');
@@ -988,6 +1089,8 @@
       }
     }
     state.lastFoundAt = Date.now();
+    state.foundAny = true;
+    clearTimeout(state.scanTipTimer);
     el.scanHint.classList.add('hidden');
     el.panel.classList.remove('hidden');
     if (state.soundOn) playForTarget(t, t.slides[(state.current && state.current.index) || 0]);
@@ -1005,6 +1108,15 @@
   function hidePanel() {
     stopAllAudio();
     stopTypewriter();
+    clearInterval(state.clipTimer);
+    state.clipTimer = null;
+    if (state.current && state.current.target.rig) {
+      var rti = state.current.target.targetIndex;
+      (state.current.target.rig.parts || []).forEach(function (rp) {
+        var r = byId('rig-' + rti + '-' + rp.id);
+        if (r) r.setAttribute('visible', false);
+      });
+    }
     if (state.current && state.current.target.kind === 'character') {
       var cti = state.current.target.targetIndex;
       var cs = byId('char-' + cti);
