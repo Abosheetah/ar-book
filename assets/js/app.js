@@ -1,5 +1,3 @@
-/* الكتاب في الواقع المعزز — منطق التطبيق
-   MindAR (تتبّع الصور) + A-Frame (العرض ثلاثي الأبعاد) */
 (function () {
   'use strict';
 
@@ -292,6 +290,14 @@
   function preloadImages(targets) {
     var jobs = [];
     targets.forEach(function (t) {
+      (t.animals || []).forEach(function (an) {
+        jobs.push(new Promise(function (resolve) {
+          var ai = new Image();
+          ai.onload = function () { an.aspect = ai.naturalWidth / Math.max(1, ai.naturalHeight); resolve(); };
+          ai.onerror = function () { resolve(); };
+          ai.src = an.src;
+        }));
+      });
       if (t.rig && t.rig.parts) {
         t.rig.parts.forEach(function (rp) {
           jobs.push(new Promise(function (resolve) {
@@ -412,7 +418,26 @@
     bindSound();
     bindTaps();
     bindEnergy();
+    bindCamError();
+    if (inAppBrowser()) {
+      var iab = inAppBrowser();
+      var t1 = byId('camErrTitle'), tx = byId('camErrText');
+      if (t1 && tx) {
+        t1.textContent = 'افتح اللينك بره ' + iab;
+        tx.textContent = 'أنت فاتح الصفحة جوه ' + iab + '، والكاميرا مش هتشتغل جواها. دوس «افتح في المتصفح» أو انسخ اللينك والصقه في كروم أو سفاري.';
+        byId('camError').classList.remove('hidden');
+      }
+    }
     setupPWA();
+  }
+
+  function bindCamError() {
+    var box = byId('camError');
+    if (!box) return;
+    var rb = byId('retryBtn'), ob = byId('openBrowserBtn'), cb = byId('copyLinkBtn');
+    if (rb) rb.addEventListener('click', function () { box.classList.add('hidden'); startAR(); });
+    if (ob) ob.addEventListener('click', openInBrowser);
+    if (cb) cb.addEventListener('click', copyLink);
   }
 
   /* ================= المشهد ثلاثي الأبعاد ================= */
@@ -557,6 +582,13 @@
         }
       }
 
+      (t.animals || []).forEach(function (an, k) {
+        assets += '<img id="atex-' + ti + '-' + k + '" src="' + an.src + '" crossorigin="anonymous">';
+        inner += '<a-plane id="an-' + ti + '-' + k + '" class="animal" width="' + an.size + '" height="' + (an.size / (an.aspect || 1)) + '"' +
+                 ' position="' + vec(an.position) + '" visible="false"' +
+                 ' material="shader: flat; transparent: true; opacity: 0; side: double; alphaTest: 0.02; depthWrite: false; src: #atex-' + ti + '-' + k + '"></a-plane>';
+      });
+
       if ((t.hotspots || []).length > 1) {
         inner += '<a-plane id="energy-' + ti + '" width="0.10" height="0.20" position="0 0 0.06" visible="false"' +
                  ' material="shader: flat; transparent: true; opacity: 0.95; side: double; color: #22d3a6; depthTest: false"></a-plane>';
@@ -607,8 +639,67 @@
       state.arSystem = scene.systems['mindar-image-system'];
       el.intro.classList.add('hidden');
       el.scanHint.classList.remove('hidden');
-      try { state.arSystem.start(); } catch (e) { showCameraError(e && e.message); }
+      try {
+        state.arSystem.start();
+        clearTimeout(state.blackTimer);
+        state.blackTimer = setTimeout(function () {
+          var v = document.querySelector('#arScene video') || document.querySelector('video');
+          if (!v || v.videoWidth === 0) showCameraError('BLACK');
+        }, 7000);
+      } catch (e) { showCameraError(e && e.message); }
     });
+  }
+
+  function inAppBrowser() {
+    var ua = navigator.userAgent || '';
+    if (/WhatsApp/i.test(ua)) return 'واتساب';
+    if (/FBAN|FBAV|Instagram/i.test(ua)) return 'فيسبوك أو إنستجرام';
+    if (/Line\//i.test(ua)) return 'لاين';
+    if (/Snapchat/i.test(ua)) return 'سناب شات';
+    if (/TikTok|musical_ly|BytedanceWebview/i.test(ua)) return 'تيك توك';
+    if (/Twitter/i.test(ua)) return 'تويتر';
+    return null;
+  }
+
+  function openInBrowser() {
+    var url = location.href;
+    var ua = navigator.userAgent || '';
+    if (/Android/i.test(ua)) {
+      location.href = 'intent://' + url.replace(/^https?:\/\//, '') +
+        '#Intent;scheme=https;package=com.android.chrome;end';
+    } else {
+      copyLink();
+    }
+  }
+
+  function copyLink() {
+    var url = location.href;
+    var done = function () { showToast('اتنسخ اللينك — الصقه في كروم أو سفاري'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done).catch(function () { showToast(url); });
+    } else {
+      showToast(url);
+    }
+  }
+
+  function showToast(msg) {
+    if (!el.toast) return;
+    el.toast.textContent = msg;
+    el.toast.classList.remove('hidden');
+    clearTimeout(state.toastTimer);
+    state.toastTimer = setTimeout(function () { el.toast.classList.add('hidden'); }, 6000);
+  }
+
+  function requestCamera() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      return Promise.resolve({ ok: false, name: 'NoAPI' });
+    }
+    return navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false })
+      .then(function (stream) {
+        stream.getTracks().forEach(function (tr) { try { tr.stop(); } catch (e) {} });
+        return { ok: true };
+      })
+      .catch(function (err) { return { ok: false, name: (err && err.name) || 'Error', message: err && err.message }; });
   }
 
   function startAR() {
@@ -620,7 +711,13 @@
     }
     el.startBtn.disabled = true;
     el.startBtn.textContent = 'بنجهّز الكاميرا…';
-    buildScene();
+    state.soundOn = true;
+    updateSoundButtons();
+    unlockAudio();
+    requestCamera().then(function (res) {
+      if (!res.ok) { showCameraError(res.name); return; }
+      buildScene();
+    });
   }
 
   function showCameraError(detail) {
@@ -1315,6 +1412,112 @@
     state.energyOn = true;
   }
 
+  function animalMotion(elx, an, on) {
+    elx.removeAttribute('animation__am');
+    if (!on) { elx.setAttribute('visible', false); return; }
+    elx.setAttribute('visible', true);
+    var p = an.position, m = an.motion || {}, sp = num(m.speed, 1);
+    elx.setAttribute('position', vec(p));
+    elx.setAttribute('rotation', '0 0 0');
+    elx.setAttribute('scale', '1 1 1');
+    if (m.type === 'hop') {
+      elx.setAttribute('animation__am', 'property: position; from: ' + vec(p) +
+        '; to: ' + vec([p[0], p[1] + num(m.amp, 0.02), p[2]]) +
+        '; dir: alternate; loop: true; dur: ' + Math.round(520 / sp) + '; easing: easeOutQuad');
+    } else if (m.type === 'walk' || m.type === 'run') {
+      var a = num(m.amp, 0.016);
+      elx.setAttribute('animation__am', 'property: position; from: ' + vec([p[0] - a / 2, p[1], p[2]]) +
+        '; to: ' + vec([p[0] + a / 2, p[1] + a * 0.15, p[2]]) +
+        '; dir: alternate; loop: true; dur: ' + Math.round(900 / sp) + '; easing: easeInOutSine');
+    } else if (m.type === 'slither') {
+      var d = num(m.amp, 4);
+      elx.setAttribute('animation__am', 'property: rotation; from: 0 0 ' + (-d) + '; to: 0 0 ' + d +
+        '; dir: alternate; loop: true; dur: ' + Math.round(700 / sp) + '; easing: easeInOutSine');
+    } else if (m.type === 'flap') {
+      var f = 1 + num(m.amp, 0.06);
+      elx.setAttribute('animation__am', 'property: scale; from: 1 1 1; to: ' + f + ' ' + f + ' 1' +
+        '; dir: alternate; loop: true; dur: ' + Math.round(420 / sp) + '; easing: easeInOutSine');
+    }
+  }
+
+  function showAnimals(t, level, on) {
+    (t.animals || []).forEach(function (an, k) {
+      var elx = byId('an-' + t.targetIndex + '-' + k);
+      if (!elx) return;
+      var want = on && an.level === level;
+      animalMotion(elx, an, want);
+      if (want) {
+        var node = elx.object3D;
+        node.userData.baseScale = new AFRAME.THREE.Vector3(1, 1, 1);
+        var m = elx.getObject3D('mesh');
+        if (m && m.material) m.material.opacity = 1;
+      }
+    });
+  }
+
+  function stopSequence() {
+    if (state.seqTimer) { clearTimeout(state.seqTimer); state.seqTimer = null; }
+    state.seq = null;
+  }
+
+  function seqStep(t, i) {
+    if (!state.seq || !state.seq.active) return;
+    if (i >= t.hotspots.length) { finishSequence(t); return; }
+    state.seq.i = i;
+    var h = t.hotspots[i];
+    t.hotspots.forEach(function (_, k) { motionOn(t, k, k === i); });
+    showAnimals(t, i, true);
+    byId('panelTitle').textContent = h.label;
+    byId('panelCaption').textContent = '';
+    byId('dots').innerHTML = '';
+    byId('nextBtn').style.display = 'none';
+    var line = byId('hintLine');
+    line.style.display = '';
+    line.textContent = h.text;
+    el.panel.classList.remove('hidden');
+    el.scanHint.classList.add('hidden');
+    state.activeHotspot = h; h.target = t; h.k = i;
+    t.lines = [h.text];
+    t.textStyle.panel.position = [h.rect[0], h.rect[1] + h.rect[3] / 2 + 0.11, 0.10];
+    state.twDone = {};
+    startTypewriter(t);
+    var dur = 4200;
+    if (h.audio) {
+      playAudio(h.audio, false);
+      var a = state.audios && state.audios[h.audio];
+      if (a) dur = Math.round(((a.duration && isFinite(a.duration) ? a.duration : 8) + 0.6) * 1000);
+    }
+    state.seqTimer = setTimeout(function () { seqStep(t, i + 1); }, dur);
+  }
+
+  function finishSequence(t) {
+    showAnimals(t, -1, true);
+    t.hotspots.forEach(function (_, k) { motionOn(t, k, false); });
+    toggleEnergy(t, false);
+    state.seq = { t: t, i: t.hotspots.length - 1, active: false };
+  }
+
+  function startSequence(t) {
+    if (!t.autoplay || t.autoplay.enabled === false) return;
+    if (!t.hotspots || !t.hotspots.length) return;
+    if (state.seq && state.seq.t === t && state.seq.active) return;
+    var resumeAt = (state.seq && state.seq.t === t && t.autoplay.resume !== false) ? state.seq.i : 0;
+    stopSequence();
+    state.seq = { t: t, i: resumeAt, active: true };
+    toggleEnergy(t, true);
+    seqStep(t, resumeAt);
+  }
+
+  function pauseSequence() {
+    if (state.seqTimer) { clearTimeout(state.seqTimer); state.seqTimer = null; }
+    if (!state.seq) return;
+    state.seq.active = false;
+    stopAllAudio();
+    stopTypewriter();
+    showAnimals(state.seq.t, -1, true);
+    state.seq.t.hotspots.forEach(function (_, k) { motionOn(state.seq.t, k, false); });
+  }
+
   function openHotspot(ti, k) {
     var t = null;
     state.targets.forEach(function (x) { if (x.targetIndex === +ti) t = x; });
@@ -1422,6 +1625,11 @@
         plist.forEach(function (sp, si) { charSpriteEl(t, sp, si); });
         if (t.lines && t.lines.length) startTypewriter(t);
         showHotspots(t, true);
+        if (t.autoplay && t.autoplay.enabled !== false && (t.hotspots || []).length) {
+          el.panel.classList.remove('hidden');
+          startSequence(t);
+          return;
+        }
         showSlide();
         startSlideCycle();
       }
@@ -1437,6 +1645,7 @@
   function onLost() {
     clearTimeout(state.lostTimer);
     state.lostTimer = setTimeout(function () {
+      pauseSequence();
       stopAllAudio();
       hidePanel();
       if (state.scene) el.scanHint.classList.remove('hidden');
@@ -1448,6 +1657,8 @@
       motionOn(state.activeHotspot.target, state.activeHotspot.k, false);
       toggleEnergy(state.activeHotspot.target, false);
     }
+    stopSequence();
+    if (state.current) showAnimals(state.current.target, -1, true);
     var eb0 = byId('energyBtn');
     if (eb0) eb0.style.display = 'none';
     state.twDone = {};

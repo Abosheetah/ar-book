@@ -481,6 +481,117 @@
           "type": "pop",
           "duration": 500
         }
+      },
+      "animals": [
+        {
+          "src": "assets/media/animals/rabbit.png",
+          "size": 0.0414,
+          "position": [
+            -0.1488,
+            0.1456,
+            0.045
+          ],
+          "motion": {
+            "type": "hop",
+            "amp": 0.02,
+            "speed": 1.5
+          },
+          "level": 1
+        },
+        {
+          "src": "assets/media/animals/deer.png",
+          "size": 0.0578,
+          "position": [
+            -0.0683,
+            0.1498,
+            0.044
+          ],
+          "motion": {
+            "type": "walk",
+            "amp": 0.016,
+            "speed": 0.8
+          },
+          "level": 1
+        },
+        {
+          "src": "assets/media/animals/mouse.png",
+          "size": 0.0377,
+          "position": [
+            0.0248,
+            0.1371,
+            0.046
+          ],
+          "motion": {
+            "type": "run",
+            "amp": 0.022,
+            "speed": 1.8
+          },
+          "level": 1
+        },
+        {
+          "src": "assets/media/animals/hopper.png",
+          "size": 0.0342,
+          "position": [
+            -0.0959,
+            0.1414,
+            0.043
+          ],
+          "motion": {
+            "type": "hop",
+            "amp": 0.016,
+            "speed": 1.2
+          },
+          "level": 1
+        },
+        {
+          "src": "assets/media/animals/snake.png",
+          "size": 0.045,
+          "position": [
+            -0.081,
+            0.2048,
+            0.045
+          ],
+          "motion": {
+            "type": "slither",
+            "amp": 4,
+            "speed": 1.2
+          },
+          "level": 2
+        },
+        {
+          "src": "assets/media/animals/fox.png",
+          "size": 0.0522,
+          "position": [
+            -0.0049,
+            0.2006,
+            0.044
+          ],
+          "motion": {
+            "type": "run",
+            "amp": 0.018,
+            "speed": 1.4
+          },
+          "level": 2
+        },
+        {
+          "src": "assets/media/animals/eagle.png",
+          "size": 0.054,
+          "position": [
+            -0.0303,
+            0.2577,
+            0.045
+          ],
+          "motion": {
+            "type": "flap",
+            "amp": 0.06,
+            "speed": 1.2
+          },
+          "level": 3
+        }
+      ],
+      "autoplay": {
+        "enabled": true,
+        "resume": true
       }
     }
   ],
