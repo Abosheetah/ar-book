@@ -240,7 +240,7 @@
         });
       }
       slides.forEach(function (s) {
-        s.type = s.type === 'model' ? 'model' : 'image';
+        s.type = (s.type === 'model' || s.type === 'sprite') ? s.type : 'image';
         s.size = num(s.size, 0.85);
         s.aspect = num(s.aspect, 1.5);
         s.position = s.position || [0, 0, num(s.depth, 0.06)];
@@ -255,6 +255,21 @@
         s.idle.speed = num(s.idle.speed, 1);
         s.hints = s.hints || t.hints || [];
       });
+      t.kind = t.kind === 'character' ? 'character' : 'page';
+      t.audio = t.audio || null;
+      var txt = t.text;
+      t.lines = (Array.isArray(txt) ? txt : (txt ? [txt] : (t.lines || []))).filter(Boolean);
+      t.textStyle = t.textStyle || {};
+      t.textStyle.charsPerSecond = num(t.textStyle.charsPerSecond, 20);
+      t.textStyle.holdMs = num(t.textStyle.holdMs, 2600);
+      t.textStyle.panel = t.textStyle.panel || {};
+      t.textStyle.panel.width = num(t.textStyle.panel.width, 0.62);
+      t.textStyle.panel.position = t.textStyle.panel.position || [0, 0.32, 0.10];
+      t.textStyle.panel.enter = t.textStyle.panel.enter || { type: 'slide', duration: 500 };
+      if (t.sprite) {
+        t.sprite.size = num(t.sprite.size, 0.6);
+        t.sprite.position = t.sprite.position || [0, 0, 0.06];
+      }
       t.slides = slides;
       t.hintsPanel = t.hintsPanel || {};
       t.hintsPanel.width = num(t.hintsPanel.width, 0.95);
@@ -269,8 +284,16 @@
   function preloadImages(targets) {
     var jobs = [];
     targets.forEach(function (t) {
+      if (t.sprite && t.sprite.src) {
+        jobs.push(new Promise(function (resolve) {
+          var si = new Image();
+          si.onload = function () { t.sprite.aspect = si.naturalWidth / Math.max(1, si.naturalHeight); resolve(); };
+          si.onerror = function () { resolve(); };
+          si.src = t.sprite.src;
+        }));
+      }
       t.slides.forEach(function (s) {
-        if (s.type !== 'image') return;
+        if (s.type === 'model') return;
         jobs.push(new Promise(function (resolve) {
           var img = new Image();
           img.onload = function () {
@@ -311,6 +334,18 @@
     if (cfg.appSubtitle) byId('appSubtitle').textContent = cfg.appSubtitle;
     if (cfg.scanHint) el.scanHint.querySelector('p').textContent = cfg.scanHint;
 
+    try {
+      var cres = await fetch('config/characters.json?t=' + Date.now(), { cache: 'no-store' });
+      if (cres.ok) {
+        var cjson = await cres.json();
+        if (cjson && cjson.targets && cjson.targets.length) {
+          cfg.targets = (cfg.targets || []).concat(cjson.targets);
+          state.cfg = cfg;
+          console.log('[AR] شخصيات: ' + cjson.targets.length);
+        }
+      }
+    } catch (e) { /* ملف الشخصيات اختياري */ }
+
     state.targets = normalize(cfg);
     try { await applyLessonDiscovery(cfg, state.targets); } catch (e) { /* اختياري */ }
     if (!state.targets.length) {
@@ -322,7 +357,7 @@
     el.startBtn.textContent = 'بنجهّز الصور…';
     state.targets.forEach(function (t) {
       t.slides.forEach(function (sl) {
-        sl.type = sl.type === 'model' ? 'model' : 'image';
+        sl.type = (sl.type === 'model' || sl.type === 'sprite') ? sl.type : 'image';
         sl.size = num(sl.size, 0.6);
         sl.aspect = num(sl.aspect, 1.5);
         sl.position = sl.position || [0, 0.22, 0.08];
@@ -343,6 +378,7 @@
     el.startBtn.addEventListener('click', startAR);
     el.helpBtn.addEventListener('click', function () { window.open('docs/add-target.html', '_blank'); });
     bindPanel();
+    bindSound();
     setupPWA();
   }
 
@@ -366,15 +402,42 @@
       var ti = t.targetIndex;
       var inner = '';
 
+      if (t.kind === 'character') {
+        if (t.sprite && t.sprite.src) {
+          var sw = t.sprite.size;
+          var shh = sw / (t.sprite.aspect || 1);
+          var spp = t.sprite.position.slice();
+          if (t.sprite.anchorBottom !== false) spp[1] = spp[1] - shh / 2;
+          t.sprite._pos = spp;
+          assets += '<img id="ctex-' + ti + '" src="' + t.sprite.src + '" crossorigin="anonymous">';
+          inner +=
+            '<a-plane id="char-' + ti + '"' +
+            ' width="' + sw + '" height="' + shh + '"' +
+            ' position="' + vec(spp) + '" rotation="' + vec(t.sprite.rotation || [0, 0, 0]) + '"' +
+            ' visible="false"' +
+            ' material="shader: flat; transparent: true; opacity: 0; side: double; alphaTest: 0.04; depthWrite: false; src: #ctex-' + ti + '">' +
+            '</a-plane>';
+        }
+        inner += '<a-entity id="ctext-' + ti + '" billboard position="' + vec(t.textStyle.panel.position) + '" visible="false"></a-entity>';
+        anchors += '<a-entity id="anchor-' + ti + '" mindar-image-target="targetIndex: ' + ti + '">' + inner + '</a-entity>';
+        return;
+      }
+
       t.slides.forEach(function (s, i) {
-        if (s.type === 'image') {
+        if (s.type === 'image' || s.type === 'sprite') {
+          var sh = s.size / (s.aspect || 1);
+          var spos = s.position.slice();
+          if (s.type === 'sprite' && s.anchorBottom !== false) spos[1] = spos[1] - sh / 2;
+          s._pos = spos;
           assets += '<img id="tex-' + ti + '-' + i + '" src="' + s.src + '" crossorigin="anonymous">';
           inner +=
             '<a-plane id="slide-' + ti + '-' + i + '"' +
-            ' width="' + s.size + '" height="' + (s.size / s.aspect) + '"' +
-            ' position="' + vec(s.position) + '" rotation="' + vec(s.rotation) + '"' +
+            ' width="' + s.size + '" height="' + sh + '"' +
+            ' position="' + vec(spos) + '" rotation="' + vec(s.rotation) + '"' +
             ' visible="false"' +
-            ' material="shader: flat; transparent: true; opacity: 0; side: double; src: #tex-' + ti + '-' + i + '">' +
+            ' material="shader: flat; transparent: true; opacity: 0; side: double;' +
+            (s.type === 'sprite' ? ' alphaTest: 0.04; depthWrite: false;' : '') +
+            ' src: #tex-' + ti + '-' + i + '">' +
             '</a-plane>';
         } else {
           inner +=
@@ -534,6 +597,16 @@
       elx.setAttribute('animation__idle',
         'property: scale; to: ' + vec([base.x * 1.06, base.y * 1.06, base.z * 1.06]) +
         '; dir: alternate; loop: true; dur: ' + Math.round(1700 / speed) + '; easing: easeInOutSine');
+    } else if (type === 'breathe') {
+      var amp2 = num(idle.amplitude, 0.035);
+      elx.setAttribute('animation__idle',
+        'property: scale; to: ' + vec([base.x * (1 + amp2), base.y * (1 + amp2), base.z]) +
+        '; dir: alternate; loop: true; dur: ' + Math.round(2600 / speed) + '; easing: easeInOutSine');
+    } else if (type === 'sway') {
+      var deg = num(idle.amplitude, 3);
+      elx.setAttribute('animation__idle',
+        'property: rotation; to: ' + vec([baseRot.x, baseRot.y, baseRot.z + deg * DEG]) +
+        '; dir: alternate; loop: true; dur: ' + Math.round(2200 / speed) + '; easing: easeInOutSine');
     }
   }
 
@@ -679,6 +752,221 @@
 
   /* ================= أحداث التتبّع ================= */
 
+  /* ================= أهداف الشخصيات ================= */
+
+  function charSprite(t) {
+    var sp = byId('char-' + t.targetIndex);
+    if (!sp) return;
+    sp.setAttribute('visible', true);
+    var node = sp.object3D;
+    var pos = t.sprite._pos || t.sprite.position;
+    node.userData.basePosition = new AFRAME.THREE.Vector3(pos[0], pos[1], pos[2]);
+    node.userData.baseRotation = node.rotation.clone();
+    node.userData.baseScale = new AFRAME.THREE.Vector3(1, 1, 1);
+    node.position.set(pos[0], pos[1], pos[2]);
+    runEnter(sp, { enter: t.sprite.enter || { type: 'pop', duration: 700 } }, function () {
+      startIdle(sp, { idle: t.sprite.idle || { type: 'breathe', amplitude: 0.035, speed: 0.9 } });
+    });
+  }
+
+  function twPanel(t) {
+    if (!state.tw) state.tw = {};
+    var st = state.tw[t.targetIndex];
+    if (st) return st;
+    st = state.tw[t.targetIndex] = { canvas: document.createElement('canvas'), tex: null, mesh: null, holder: byId('ctext-' + t.targetIndex) };
+    if (!st.holder) return null;
+    st.canvas.width = 1024;
+    st.canvas.height = 512;
+    st.tex = new AFRAME.THREE.CanvasTexture(st.canvas);
+    st.tex.colorSpace = AFRAME.THREE.SRGBColorSpace;
+    var w = t.textStyle.panel.width;
+    var mat = new AFRAME.THREE.MeshBasicMaterial({ map: st.tex, transparent: true, opacity: 0, side: AFRAME.THREE.DoubleSide, depthTest: false });
+    st.mesh = new AFRAME.THREE.Mesh(new AFRAME.THREE.PlaneGeometry(w, w / 2), mat);
+    st.holder.setObject3D('mesh', st.mesh);
+    return st;
+  }
+
+  function drawTw(t, text, caretOn) {
+    var st = twPanel(t);
+    if (!st) return;
+    var c = st.canvas;
+    var ctx = c.getContext('2d');
+    var W = c.width, H = c.height, pad = 44, fs = 44, lh = Math.round(fs * 1.62);
+    ctx.clearRect(0, 0, W, H);
+    var r = 28;
+    ctx.fillStyle = 'rgba(9,17,28,0.92)';
+    ctx.strokeStyle = 'rgba(56,189,248,0.9)';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(r, 0); ctx.lineTo(W - r, 0); ctx.quadraticCurveTo(W, 0, W, r);
+    ctx.lineTo(W, H - r); ctx.quadraticCurveTo(W, H, W - r, H);
+    ctx.lineTo(r, H); ctx.quadraticCurveTo(0, H, 0, H - r);
+    ctx.lineTo(0, r); ctx.quadraticCurveTo(0, 0, r, 0);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.direction = 'rtl';
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'top';
+    ctx.font = '700 34px "Cairo","Noto Sans Arabic",sans-serif';
+    ctx.fillStyle = '#38bdf8';
+    ctx.fillText(t.title || '', W - pad, pad - 6);
+
+    ctx.font = '400 ' + fs + 'px "Cairo","Noto Sans Arabic",sans-serif';
+    ctx.fillStyle = '#eaf2fb';
+    var lines = wrapLines(ctx, text || '', W - pad * 2);
+    var y = pad + 62;
+    var maxLines = Math.floor((H - y - pad) / lh);
+    lines.slice(0, maxLines).forEach(function (l, i) {
+      ctx.fillText(l, W - pad, y + i * lh);
+    });
+    if (caretOn) {
+      ctx.fillStyle = '#22d3a6';
+      ctx.fillRect(pad, y + Math.min(lines.length, maxLines) * lh - 6, 16, 34);
+    }
+    st.tex.needsUpdate = true;
+  }
+
+  function stopTypewriter() {
+    clearInterval(state.twTimer);
+    clearTimeout(state.twTimer);
+    state.twTimer = null;
+  }
+
+  function startTypewriter(t) {
+    stopTypewriter();
+    var lines = t.lines || [];
+    var holder = byId('ctext-' + t.targetIndex);
+    if (!holder || !lines.length) return;
+    holder.setAttribute('visible', true);
+    runEnter(holder, { enter: t.textStyle.panel.enter });
+    var li = 0, shown = 0, caret = true;
+    var cps = Math.max(4, t.textStyle.charsPerSecond);
+    var dom = byId('hintLine');
+    function setDom() { if (dom) { dom.style.display = ''; dom.textContent = lines[li] || ''; } }
+    function tick() {
+      var full = lines[li] || '';
+      shown += 1;
+      caret = !caret;
+      drawTw(t, full.slice(0, shown), caret);
+      if (shown >= full.length) {
+        clearInterval(state.twTimer);
+        state.twTimer = null;
+        drawTw(t, full, false);
+        if (lines.length > 1) {
+          state.twTimer = setTimeout(function () {
+            li = (li + 1) % lines.length;
+            shown = 0;
+            setDom();
+            drawTw(t, '', true);
+            state.twTimer = setInterval(tick, Math.round(1000 / cps));
+          }, t.textStyle.holdMs);
+        }
+      }
+    }
+    setDom();
+    drawTw(t, '', true);
+    state.twTimer = setInterval(tick, Math.round(1000 / cps));
+  }
+
+  /* ================= الصوت ================= */
+
+  function collectAudioSrcs() {
+    var out = [];
+    state.targets.forEach(function (t) {
+      if (t.audio && out.indexOf(t.audio) === -1) out.push(t.audio);
+      (t.slides || []).forEach(function (s) {
+        if (s.audio && out.indexOf(s.audio) === -1) out.push(s.audio);
+      });
+    });
+    return out;
+  }
+
+  function audioFor(src) {
+    if (!src) return null;
+    if (!state.audios) state.audios = {};
+    if (!state.audios[src]) {
+      var a = new Audio(src);
+      a.preload = 'auto';
+      a.addEventListener('error', function () { console.warn('[AR] الصوت مش راضي يتحمّل: ' + src); });
+      state.audios[src] = a;
+    }
+    return state.audios[src];
+  }
+
+  function stopAllAudio() {
+    if (!state.audios) return;
+    Object.keys(state.audios).forEach(function (k) {
+      var a = state.audios[k];
+      if (a && !a.paused) { try { a.pause(); } catch (e) {} }
+    });
+    state.currentAudioSrc = null;
+  }
+
+  function playAudio(src, loop) {
+    var a = audioFor(src);
+    if (!a) return;
+    stopAllAudio();
+    try {
+      a.currentTime = 0;
+      a.loop = !!loop;
+      var p = a.play();
+      if (p && p.catch) p.catch(function (err) { console.warn('[AR] المتصفح منع تشغيل الصوت (' + err.name + ') — دوس على زرار «شغّل الصوت» تاني.'); });
+      state.currentAudioSrc = src;
+    } catch (e) { console.warn('[AR] الصوت: ' + e.message); }
+  }
+
+  function playForTarget(t, slide) {
+    if (!state.soundOn || !t) return;
+    var src = (slide && slide.audio) || t.audio;
+    if (!src) return;
+    if (state.currentAudioSrc === src && state.audios && state.audios[src] && !state.audios[src].paused) return;
+    playAudio(src, (slide && slide.audio) ? slide.audioLoop : t.audioLoop);
+  }
+
+  function unlockAudio() {
+    collectAudioSrcs().forEach(function (src) {
+      var a = audioFor(src);
+      if (!a) return;
+      try {
+        a.muted = true;
+        var p = a.play();
+        if (p && p.then) {
+          p.then(function () { a.pause(); a.currentTime = 0; a.muted = false; })
+           .catch(function () { a.muted = false; });
+        } else { a.pause(); a.muted = false; }
+      } catch (e) { a.muted = false; }
+    });
+  }
+
+  function updateSoundButtons() {
+    var label = state.soundOn ? '🔊 الصوت شغال' : '🔈 شغّل الصوت';
+    var sb = byId('soundBtn');
+    var ps = byId('panelSound');
+    if (sb) sb.textContent = label;
+    if (ps) { ps.textContent = state.soundOn ? '🔊' : '🔈'; ps.setAttribute('title', state.soundOn ? 'اقفل الصوت' : 'شغّل الصوت'); }
+  }
+
+  function setSoundOn(on) {
+    state.soundOn = !!on;
+    updateSoundButtons();
+    if (state.soundOn) {
+      unlockAudio();
+      if (state.current) playForTarget(state.current.target, state.current.target.slides[state.current.index]);
+    } else {
+      stopAllAudio();
+    }
+  }
+
+  function bindSound() {
+    var sb = byId('soundBtn');
+    if (sb) sb.addEventListener('click', function () { setSoundOn(!state.soundOn); });
+    var ps = byId('panelSound');
+    if (ps) ps.addEventListener('click', function () { setSoundOn(!state.soundOn); });
+    updateSoundButtons();
+  }
+
   function onFound(t) {
     clearTimeout(state.lostTimer);
     var same = state.current && state.current.target.targetIndex === t.targetIndex;
@@ -687,23 +975,43 @@
     if (!same || !quick) {
       state.current = { target: t, index: 0, hint: 0 };
       byId('panelTitle').textContent = t.title || '';
-      showSlide();
-      startSlideCycle();
+      if (t.kind === 'character') {
+        charSprite(t);
+        startTypewriter(t);
+        var cap = byId('panelCaption');
+        if (cap) cap.textContent = '';
+        byId('dots').innerHTML = '';
+        byId('nextBtn').style.display = 'none';
+      } else {
+        showSlide();
+        startSlideCycle();
+      }
     }
     state.lastFoundAt = Date.now();
     el.scanHint.classList.add('hidden');
     el.panel.classList.remove('hidden');
+    if (state.soundOn) playForTarget(t, t.slides[(state.current && state.current.index) || 0]);
   }
 
   function onLost() {
     clearTimeout(state.lostTimer);
     state.lostTimer = setTimeout(function () {
+      stopAllAudio();
       hidePanel();
       if (state.scene) el.scanHint.classList.remove('hidden');
     }, state.cfg.lostGraceMs || 2200);
   }
 
   function hidePanel() {
+    stopAllAudio();
+    stopTypewriter();
+    if (state.current && state.current.target.kind === 'character') {
+      var cti = state.current.target.targetIndex;
+      var cs = byId('char-' + cti);
+      if (cs) cs.setAttribute('visible', false);
+      var cx = byId('ctext-' + cti);
+      if (cx) cx.setAttribute('visible', false);
+    }
     el.panel.classList.add('hidden');
     clearInterval(state.slideTimer);
     clearInterval(state.hintTimer);
@@ -737,7 +1045,7 @@
       }
 
       byId(id).setAttribute('visible', true);
-      var pos = s.position;
+      var pos = s._pos || s.position;
       var rot = s.rotation;
       var sc = s.type === 'model' ? s.size : 1;
       node.userData.basePosition = new AFRAME.THREE.Vector3(pos[0], pos[1], pos[2]);
@@ -752,6 +1060,7 @@
 
     startHintCycle(t, t.slides[i] || {});
     updateDomPanel(t, t.slides[i] || {});
+    if (state.soundOn) playForTarget(t, t.slides[i] || {});
   }
 
   function updateDomPanel(t, slide) {

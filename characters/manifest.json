@@ -1,0 +1,104 @@
+{
+  "note": "كل شخصية: صفحة الكتاب + صندوق القص بإحداثيات صفحة بدقة 300 DPI (x,y,w,h) + صندوق النص اللي جنبها.",
+  "dpi": 300,
+  "pdf": "assets/source/Science_Primary6_T1.pdf",
+  "characters": [
+    {
+      "slug": "p062-dog",
+      "title": "الكلب (صفحة ٦٢)",
+      "printedPage": 62,
+      "pdfPage": 63,
+      "box": [
+        540,
+        2630,
+        340,
+        430
+      ],
+      "textBox": [
+        0,
+        2548,
+        2363,
+        760
+      ],
+      "lesson": "الدرس الأول",
+      "audio": "assets/media/audio/demo-chime.mp3"
+    },
+    {
+      "slug": "p068-cat",
+      "title": "القطة (صفحة ٦٨)",
+      "printedPage": 68,
+      "pdfPage": 69,
+      "box": [
+        530,
+        2700,
+        340,
+        400
+      ],
+      "textBox": [
+        0,
+        2548,
+        2363,
+        760
+      ],
+      "lesson": "الدرس الأول"
+    },
+    {
+      "slug": "p074-rooster",
+      "title": "الديك (صفحة ٧٤)",
+      "printedPage": 74,
+      "pdfPage": 75,
+      "box": [
+        470,
+        2730,
+        380,
+        340
+      ],
+      "textBox": [
+        0,
+        2548,
+        2363,
+        760
+      ],
+      "lesson": "الدرس الثاني"
+    },
+    {
+      "slug": "p082-cat",
+      "title": "القطة (صفحة ٨٢)",
+      "printedPage": 82,
+      "pdfPage": 83,
+      "box": [
+        360,
+        2630,
+        360,
+        400
+      ],
+      "textBox": [
+        0,
+        2548,
+        2363,
+        760
+      ],
+      "lesson": "الدرس الثالث"
+    },
+    {
+      "slug": "p082-dog",
+      "title": "الكلب (صفحة ٨٢)",
+      "printedPage": 82,
+      "pdfPage": 83,
+      "box": [
+        1560,
+        2710,
+        350,
+        330
+      ],
+      "textBox": [
+        0,
+        2548,
+        2363,
+        760
+      ],
+      "lesson": "الدرس الثالث"
+    }
+  ],
+  "firstTargetIndex": 4
+}

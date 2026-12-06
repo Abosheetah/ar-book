@@ -1,0 +1,228 @@
+{
+  "targets": [
+    {
+      "targetIndex": 4,
+      "kind": "character",
+      "slug": "p062-dog",
+      "title": "الكلب (صفحة ٦٢)",
+      "lesson": "الدرس الأول",
+      "page": 62,
+      "sprite": {
+        "src": "assets/media/sprites/p062-dog.png",
+        "size": 0.55,
+        "position": [
+          0,
+          0.02,
+          0.06
+        ],
+        "idle": {
+          "type": "breathe",
+          "amplitude": 0.035,
+          "speed": 0.9
+        }
+      },
+      "text": [
+        "كيف ترتبط الكائنات الحية بعضها ببعض من خلال ما تآكله؟",
+        "يحصل الإنسان أيضًا على غذائه م"
+      ],
+      "ocrText": [
+        "كيف ترتبط الكائنات الحية بعضها ببعض من خلال ما تآكله؟",
+        "يحصل الإنسان أيضًا على غذائه م",
+        "من الكائنات الحية, 9 ١0١‏",
+        "مثل: النباتات والحيوانات. )"
+      ],
+      "ocrConfidence": 76.3,
+      "needsReview": false,
+      "audio": "assets/media/audio/demo-chime.mp3",
+      "textStyle": {
+        "charsPerSecond": 20,
+        "holdMs": 2600,
+        "panel": {
+          "width": 0.62,
+          "position": [
+            0,
+            0.3,
+            0.1
+          ]
+        }
+      }
+    },
+    {
+      "targetIndex": 5,
+      "kind": "character",
+      "slug": "p068-cat",
+      "title": "القطة (صفحة ٦٨)",
+      "lesson": "الدرس الأول",
+      "page": 68,
+      "sprite": {
+        "src": "assets/media/sprites/p068-cat.png",
+        "size": 0.55,
+        "position": [
+          0,
+          0.02,
+          0.06
+        ],
+        "idle": {
+          "type": "breathe",
+          "amplitude": 0.035,
+          "speed": 0.9
+        }
+      },
+      "text": [
+        "كيف ترتبط الكائنات الحية قي نهر النيل وعي الصحراء؟",
+        "هل تمساح النيل هو ملك نهر النيل؟"
+      ],
+      "ocrText": [
+        "كيف ترتبط الكائنات الحية قي نهر النيل وعي الصحراء؟",
+        "هل تمساح النيل هو ملك نهر النيل؟",
+        "قمائهو ملك الصحراء* 35"
+      ],
+      "ocrConfidence": 74.2,
+      "needsReview": false,
+      "audio": null,
+      "textStyle": {
+        "charsPerSecond": 20,
+        "holdMs": 2600,
+        "panel": {
+          "width": 0.62,
+          "position": [
+            0,
+            0.3,
+            0.1
+          ]
+        }
+      }
+    },
+    {
+      "targetIndex": 6,
+      "kind": "character",
+      "slug": "p074-rooster",
+      "title": "الديك (صفحة ٧٤)",
+      "lesson": "الدرس الثاني",
+      "page": 74,
+      "sprite": {
+        "src": "assets/media/sprites/p074-rooster.png",
+        "size": 0.55,
+        "position": [
+          0,
+          0.02,
+          0.06
+        ],
+        "idle": {
+          "type": "breathe",
+          "amplitude": 0.035,
+          "speed": 0.9
+        }
+      },
+      "text": [],
+      "ocrText": [
+        "الأنواع الخمسة من المحاليل أعلاه‎",
+        "كلها شفافة وعديمة اللون.‎",
+        "كيف يمكننا التمييز بينها؟‎"
+      ],
+      "ocrConfidence": 65.5,
+      "needsReview": true,
+      "audio": null,
+      "textStyle": {
+        "charsPerSecond": 20,
+        "holdMs": 2600,
+        "panel": {
+          "width": 0.62,
+          "position": [
+            0,
+            0.3,
+            0.1
+          ]
+        }
+      }
+    },
+    {
+      "targetIndex": 7,
+      "kind": "character",
+      "slug": "p082-cat",
+      "title": "القطة (صفحة ٨٢)",
+      "lesson": "الدرس الثالث",
+      "page": 82,
+      "sprite": {
+        "src": "assets/media/sprites/p082-cat.png",
+        "size": 0.55,
+        "position": [
+          0,
+          0.02,
+          0.06
+        ],
+        "idle": {
+          "type": "breathe",
+          "amplitude": 0.035,
+          "speed": 0.9
+        }
+      },
+      "text": [],
+      "ocrText": [
+        "ثينت دودر الممحائيل الثمانيه الحمتدريةه '9 الشلويةه الشويه سننىن الشثرانا.",
+        "أتساءل عما إذا كان هناك",
+        "محلول مائي يمكنه إذابة",
+        "لج الفلزات؟! ؟"
+      ],
+      "ocrConfidence": 62.1,
+      "needsReview": true,
+      "audio": null,
+      "textStyle": {
+        "charsPerSecond": 20,
+        "holdMs": 2600,
+        "panel": {
+          "width": 0.62,
+          "position": [
+            0,
+            0.3,
+            0.1
+          ]
+        }
+      }
+    },
+    {
+      "targetIndex": 8,
+      "kind": "character",
+      "slug": "p082-dog",
+      "title": "الكلب (صفحة ٨٢)",
+      "lesson": "الدرس الثالث",
+      "page": 82,
+      "sprite": {
+        "src": "assets/media/sprites/p082-dog.png",
+        "size": 0.55,
+        "position": [
+          0,
+          0.02,
+          0.06
+        ],
+        "idle": {
+          "type": "breathe",
+          "amplitude": 0.035,
+          "speed": 0.9
+        }
+      },
+      "text": [],
+      "ocrText": [
+        "ثينت دودر الممحائيل الثمانيه الحمتدريةه '9 الشلويةه الشويه سننىن الشثرانا.",
+        "أتساءل عما إذا كان هناك",
+        "محلول مائي يمكنه إذابة",
+        "لج الفلزات؟! ؟"
+      ],
+      "ocrConfidence": 62.1,
+      "needsReview": true,
+      "audio": null,
+      "textStyle": {
+        "charsPerSecond": 20,
+        "holdMs": 2600,
+        "panel": {
+          "width": 0.62,
+          "position": [
+            0,
+            0.3,
+            0.1
+          ]
+        }
+      }
+    }
+  ]
+}

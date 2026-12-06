@@ -1,5 +1,5 @@
 /* service worker — يخلي التطبيق يفتح بعد أول تحميل حتى من غير نت */
-var VERSION = 'ar-book-v2';
+var VERSION = 'ar-book-v3';
 
 var ASSETS = [
   './',
@@ -8,6 +8,7 @@ var ASSETS = [
   './assets/css/app.css',
   './assets/js/app.js',
   './config/targets.json',
+  './config/characters.json',
   './assets/targets/book.mind',
   './assets/media/demo/1.png',
   './assets/media/demo/2.png',

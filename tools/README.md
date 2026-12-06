@@ -45,3 +45,19 @@ node tools/import-lesson.mjs ~/Downloads/"الدرس الأول" "الدرس ا�
 ### لو الصورة منقولة من كتاب أو ستوك
 
 لو الصورة شكلها رسم توضيحي/صورة ستوك (مش صورة خاصة)، بندوّر على الأصل بدقة أعلى (بحث بالصورة أو باسم الرسم) ونستخدم النسخة الأصلية لو لقيناها بنسبة تشابه عالية. لو مالقيناش، بنسأل صاحب المشروع عن نسخة أصلية أو صورة بدقة أعلى بدل ما نرفّع صورة واطية.
+
+## tools/characters.py — خط إنتاج الشخصيات الكرتونية
+
+```
+python3 tools/characters.py                # كل الشخصيات اللي في characters/manifest.json
+python3 tools/characters.py --only p062-dog,p068-cat
+```
+
+- بياخد `characters/manifest.json` (صفحة الكتاب، صفحة الـPDF، صندوق القص، صندوق النص).
+- بيقص الشخصية بدقة 300 DPI ويكبّرها ×١.٦ → `assets/media/characters/<slug>.png`.
+- بيعمل نسخة شفافة (شيل الأبيض + trim) → `assets/media/sprites/<slug>.png`.
+- بيعمل OCR عربي (tesseract + `ara.traineddata`) للنص اللي جنب الشخصية، وبيكتب
+  `config/characters.json` مع `ocrConfidence` و`needsReview` (أقل من ٧٢ = محتاج مراجعة).
+- محتاج `ara.traineddata` في `/tmp/tessdata` أو في `TESSDATA_DIR`:
+  `curl -sL -o /tmp/tessdata/ara.traineddata https://github.com/tesseract-ocr/tessdata_fast/raw/main/ara.traineddata`
+- النص المقروء بيتحفظ في `ocrText` دايمًا، والنص اللي بيتعرض فعلًا في `text` (بيتكتب يدوي بعد المراجعة لو الثقة واطية).
