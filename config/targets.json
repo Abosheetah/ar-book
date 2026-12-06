@@ -110,7 +110,35 @@
             "التلميح ٢: المطر بيرجع للبحار عن طريق الأنهار والمياه الجوفية."
           ]
         }
+      ],
+      "lesson": "دورة الماء",
+      "lessonAliases": [
+        "الماء"
       ]
     }
-  ]
+  ],
+  "autoDiscover": {
+    "enabled": true,
+    "repo": "Abosheetah/ar-book",
+    "branch": "main",
+    "folder": "assets/media/lessons",
+    "cacheMinutes": 10,
+    "defaults": {
+      "size": 0.6,
+      "position": [
+        0,
+        0.22,
+        0.08
+      ],
+      "enter": {
+        "type": "pop",
+        "duration": 650
+      },
+      "idle": {
+        "type": "float",
+        "amplitude": 0.02,
+        "speed": 1
+      }
+    }
+  }
 }

@@ -38,6 +38,117 @@
 
   function num(v, d) { return (typeof v === 'number' && isFinite(v)) ? v : d; }
 
+  /* ================= مطابقة اسم الدرس ================= */
+
+  var AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+
+  function normAr(v) {
+    return String(v == null ? '' : v)
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+      .replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627')
+      .replace(/\u0649/g, '\u064A')
+      .replace(/\u0629/g, '\u0647')
+      .replace(/[\u0660-\u0669]/g, function (d) { return String(AR_DIGITS.indexOf(d)); })
+      .replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); })
+      .replace(/[\s\-_\.\u060C,]+/g, ' ')
+      .trim()
+      .toLowerCase();
+  }
+
+  function lessonMatches(fileName, lessonNames) {
+    var n = normAr(fileName);
+    return lessonNames.some(function (l) {
+      var ln = normAr(l);
+      return ln && n.indexOf(ln) !== -1;
+    });
+  }
+
+  function naturalCompare(a, b) {
+    return String(a).localeCompare(String(b), 'ar', { numeric: true, sensitivity: 'base' });
+  }
+
+  function cacheGet(key) {
+    try {
+      var raw = localStorage.getItem(key);
+      if (!raw) return null;
+      var obj = JSON.parse(raw);
+      if (!obj || (obj.exp && obj.exp < Date.now())) return null;
+      return obj.value;
+    } catch (e) { return null; }
+  }
+
+  function cacheSet(key, value, minutes) {
+    try {
+      localStorage.setItem(key, JSON.stringify({ value: value, exp: Date.now() + minutes * 60000 }));
+    } catch (e) { /* التخزين ممتلئ أو متوقف */ }
+  }
+
+  function listRepoFolder(ad) {
+    var key = 'ls:' + ad.repo + ':' + ad.branch + ':' + ad.folder;
+    var cached = cacheGet(key);
+    if (cached) return Promise.resolve(cached);
+    var url = 'https://api.github.com/repos/' + ad.repo + '/contents/' + encodeURI(ad.folder) +
+      '?ref=' + encodeURIComponent(ad.branch || 'main');
+    var timeout = new Promise(function (resolve) { setTimeout(function () { resolve(null); }, 5000); });
+    var req = fetch(url, { headers: { 'Accept': 'application/vnd.github+json' } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (list) {
+        if (!Array.isArray(list)) return null;
+        var files = list.filter(function (f) { return f.type === 'file'; })
+          .map(function (f) { return { name: f.name, path: f.path, size: f.size }; });
+        cacheSet(key, files, ad.cacheMinutes || 10);
+        return files;
+      })
+      .catch(function () { return null; });
+    return Promise.race([req, timeout]);
+  }
+
+  function slidesFromFiles(t, files, ad) {
+    var names = [t.lesson].concat(t.lessonAliases || []).filter(Boolean);
+    if (!names.length) return [];
+    var defs = ad.defaults || {};
+    return files
+      .filter(function (f) { return /\.(png|jpe?g|webp|gif|avif)$/i.test(f.name); })
+      .filter(function (f) { return lessonMatches(f.name, names); })
+      .sort(function (a, b) { return naturalCompare(a.name, b.name); })
+      .map(function (f, i) {
+        var base = f.name.replace(/\.[^.]+$/, '');
+        var caption = base;
+        names.forEach(function (l) {
+          var idx = normAr(base).indexOf(normAr(l));
+          if (idx === 0) caption = base.slice(base.length - (base.length - l.length)).replace(/^[\s\-_\u060C,]+/, '');
+        });
+        return {
+          type: 'image',
+          src: f.path,
+          caption: caption || base,
+          size: defs.size,
+          position: defs.position,
+          rotation: defs.rotation,
+          enter: defs.enter,
+          idle: defs.idle,
+          order: i
+        };
+      });
+  }
+
+  function applyLessonDiscovery(cfg, targets) {
+    var ad = cfg.autoDiscover;
+    if (!ad || ad.enabled === false || !ad.repo) return Promise.resolve();
+    var jobs = targets.filter(function (t) { return t.lesson || (t.lessonAliases || []).length; })
+      .map(function (t) {
+        return listRepoFolder(ad).then(function (files) {
+          if (!files) return;
+          var found = slidesFromFiles(t, files, ad);
+          if (found.length) {
+            t.slides = found;
+            t.discovered = found.length;
+          }
+        });
+      });
+    return Promise.all(jobs);
+  }
+
   /* ================= الإعدادات ================= */
 
   function normalize(cfg) {
@@ -125,6 +236,7 @@
     if (cfg.scanHint) el.scanHint.querySelector('p').textContent = cfg.scanHint;
 
     state.targets = normalize(cfg);
+    try { await applyLessonDiscovery(cfg, state.targets); } catch (e) { /* اختياري */ }
     if (!state.targets.length) {
       setStatus('مفيش صفحات معرّفة في config/targets.json — ضيف صفحة واحدة على الأقل.');
       el.startBtn.textContent = 'مش جاهز';
@@ -132,6 +244,19 @@
     }
 
     el.startBtn.textContent = 'بنجهّز الصور…';
+    state.targets.forEach(function (t) {
+      t.slides.forEach(function (sl) {
+        sl.type = sl.type === 'model' ? 'model' : 'image';
+        sl.size = num(sl.size, 0.6);
+        sl.aspect = num(sl.aspect, 1.5);
+        sl.position = sl.position || [0, 0.22, 0.08];
+        sl.rotation = sl.rotation || [0, 0, 0];
+        sl.enter = sl.enter || { type: 'pop', duration: 650 };
+        sl.idle = sl.idle || { type: 'float', amplitude: 0.02, speed: 1 };
+        sl.hints = sl.hints || t.hints || [];
+      });
+      if (t.discovered) console.log('[AR] ' + t.discovered + ' صور من فولدر الدرس: ' + (t.lesson || ''));
+    });
     await preloadImages(state.targets);
 
     if (!isSecure()) {
