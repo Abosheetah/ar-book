@@ -7,114 +7,95 @@
   "targets": [
     {
       "targetIndex": 0,
-      "title": "دورة الماء في الطبيعة — صفحة ١٤",
-      "holdMs": 4200,
+      "lesson": "الدرس الأول",
+      "lessonAliases": [
+        "السلاسل الغذائية",
+        "السلسلة الغذائية"
+      ],
+      "title": "الدرس الأول: السلاسل الغذائية — صفحة ٦٢",
+      "holdMs": 6000,
       "autoPlay": true,
       "hintsPanel": {
-        "width": 0.5,
+        "width": 0.62,
         "position": [
           0,
-          -0.16,
+          -0.34,
           0.1
         ],
         "enter": {
-          "type": "pop",
+          "type": "slide",
           "duration": 500
         }
-      },
-      "slides": [
-        {
-          "type": "image",
-          "src": "assets/media/demo/1.png",
-          "caption": "١) الشمس بتسخّن ميه البحر، والبخار بيطلع لفوق",
-          "size": 0.55,
-          "position": [
-            0,
-            0.22,
-            0.07
-          ],
-          "rotation": [
-            0,
-            0,
-            0
-          ],
-          "enter": {
-            "type": "pop",
-            "duration": 650,
-            "delay": 0
-          },
-          "idle": {
-            "type": "float",
-            "amplitude": 0.02,
-            "speed": 1
-          },
-          "hints": [
-            "التلميح ١: التبخّر بيحصل أسرع في الأيام المشمسة والجو الجاف.",
-            "التلميح ٢: بخار الماء في الهوا مش بيبان، لكنه موجود."
-          ]
-        },
-        {
-          "type": "image",
-          "src": "assets/media/demo/2.png",
-          "caption": "٢) البخار بيبرد فوق ويكوّن السحب",
-          "size": 0.55,
-          "position": [
-            0,
-            0.22,
-            0.09
-          ],
-          "rotation": [
-            0,
-            8,
-            0
-          ],
-          "enter": {
-            "type": "flip",
-            "duration": 700
-          },
-          "idle": {
-            "type": "pulse",
-            "speed": 1
-          },
-          "hints": [
-            "التلميح ١: التكاثف هو تحوّل بخار الماء لقطرات صغيرة.",
-            "التلميح ٢: درجة الحرارة بتقل كل ما طلعنا لفوق."
-          ]
-        },
-        {
-          "type": "image",
-          "src": "assets/media/demo/3.png",
-          "caption": "٣) الميه بتنزل مطر وترجع للبحار تاني",
-          "size": 0.55,
-          "position": [
-            0,
-            0.22,
-            0.08
-          ],
-          "rotation": [
-            -6,
-            0,
-            0
-          ],
-          "enter": {
-            "type": "slide",
-            "duration": 650
-          },
-          "idle": {
-            "type": "float",
-            "amplitude": 0.025,
-            "speed": 0.8
-          },
-          "hints": [
-            "التلميح ١: كمية الماء على الأرض ثابتة، بتلف في الدورة من غير ما تقل.",
-            "التلميح ٢: المطر بيرجع للبحار عن طريق الأنهار والمياه الجوفية."
-          ]
-        }
-      ],
-      "lesson": "دورة الماء",
+      }
+    },
+    {
+      "targetIndex": 1,
+      "lesson": "الدرس الأول",
       "lessonAliases": [
-        "الماء"
-      ]
+        "السلاسل الغذائية",
+        "السلسلة الغذائية"
+      ],
+      "title": "الدرس الأول: السلاسل الغذائية في مصر — صفحة ٦٨",
+      "holdMs": 6000,
+      "autoPlay": true,
+      "hintsPanel": {
+        "width": 0.62,
+        "position": [
+          0,
+          -0.34,
+          0.1
+        ],
+        "enter": {
+          "type": "slide",
+          "duration": 500
+        }
+      }
+    },
+    {
+      "targetIndex": 2,
+      "lesson": "الدرس الثاني",
+      "lessonAliases": [
+        "تصنيف المحاليل",
+        "خصائص المحاليل"
+      ],
+      "title": "الدرس الثاني: تصنيف المحاليل — صفحة ٧٤",
+      "holdMs": 6000,
+      "autoPlay": true,
+      "hintsPanel": {
+        "width": 0.62,
+        "position": [
+          0,
+          -0.34,
+          0.1
+        ],
+        "enter": {
+          "type": "slide",
+          "duration": 500
+        }
+      }
+    },
+    {
+      "targetIndex": 3,
+      "lesson": "الدرس الثالث",
+      "lessonAliases": [
+        "المحاليل المائية والفلزات",
+        "تفاعل المحاليل مع الفلزات"
+      ],
+      "title": "الدرس الثالث: المحاليل المائية والفلزات — صفحة ٨٢",
+      "holdMs": 6000,
+      "autoPlay": true,
+      "hintsPanel": {
+        "width": 0.62,
+        "position": [
+          0,
+          -0.34,
+          0.1
+        ],
+        "enter": {
+          "type": "slide",
+          "duration": 500
+        }
+      }
     }
   ],
   "autoDiscover": {
@@ -124,21 +105,12 @@
     "folder": "assets/media/lessons",
     "cacheMinutes": 10,
     "defaults": {
-      "size": 0.6,
+      "size": 0.55,
       "position": [
         0,
         0.22,
         0.08
-      ],
-      "enter": {
-        "type": "pop",
-        "duration": 650
-      },
-      "idle": {
-        "type": "float",
-        "amplitude": 0.02,
-        "speed": 1
-      }
+      ]
     }
   }
 }

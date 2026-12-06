@@ -181,17 +181,31 @@
         if (!imgs.length) return null;
 
         var defs = ad.defaults || {};
+        var enters = [
+          { type: 'pop', duration: 650 },
+          { type: 'flip', duration: 780 },
+          { type: 'slide', duration: 700 },
+          { type: 'pop', duration: 520 }
+        ];
+        var idles = [
+          { type: 'float', amplitude: 0.02, speed: 1 },
+          { type: 'pulse', speed: 1 },
+          { type: 'spin', speed: 0.8 },
+          { type: 'float', amplitude: 0.026, speed: 0.75 }
+        ];
         var build = function (hintSets) {
+          var basePos = defs.position || [0, 0.22, 0.08];
           t.slides = imgs.map(function (p, i) {
+            var cap = captionFor(p, t);
             return {
               type: 'image',
               src: p,
-              caption: captionFor(p, t),
-              size: defs.size,
-              position: defs.position,
-              rotation: defs.rotation,
-              enter: defs.enter,
-              idle: defs.idle,
+              caption: cap || ('صورة ' + (i + 1) + ' من ' + imgs.length),
+              size: defs.size || 0.55,
+              position: [basePos[0], basePos[1], basePos[2] + (i % 3) * 0.012],
+              rotation: defs.rotation || [0, (i % 2 ? 6 : -6), 0],
+              enter: (i === 0 && defs.enter) ? defs.enter : enters[i % enters.length],
+              idle: (i === 0 && defs.idle) ? defs.idle : idles[i % idles.length],
               hints: hintSets ? hintSets[i] : (t.hints || [])
             };
           });
