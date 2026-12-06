@@ -781,10 +781,10 @@
       "sprites": [
         {
           "src": "assets/media/sprites/p064-hen.png",
-          "size": 0.28,
+          "size": 0.26,
           "position": [
-            -0.17,
-            0.12,
+            -0.12,
+            0.1,
             0.06
           ],
           "anchorBottom": true,
@@ -806,11 +806,11 @@
         "charsPerSecond": 18,
         "holdMs": 3000,
         "panel": {
-          "width": 0.5,
+          "width": 0.34,
           "position": [
             0,
-            -0.18,
-            0.12
+            -0.13,
+            0.1
           ]
         }
       },
@@ -849,10 +849,10 @@
       "sprites": [
         {
           "src": "assets/media/sprites/p076-catdog.png",
-          "size": 0.28,
+          "size": 0.26,
           "position": [
-            0.22,
-            0.1,
+            0.2,
+            0.08,
             0.06
           ],
           "anchorBottom": true,
@@ -874,11 +874,11 @@
         "charsPerSecond": 18,
         "holdMs": 3000,
         "panel": {
-          "width": 0.5,
+          "width": 0.34,
           "position": [
             0,
-            -0.18,
-            0.12
+            -0.13,
+            0.1
           ]
         }
       },
@@ -917,10 +917,10 @@
       "sprites": [
         {
           "src": "assets/media/sprites/p084-cat.png",
-          "size": 0.28,
+          "size": 0.26,
           "position": [
-            -0.17,
-            0.1,
+            -0.13,
+            0.08,
             0.06
           ],
           "anchorBottom": true,
@@ -942,11 +942,11 @@
         "charsPerSecond": 18,
         "holdMs": 3000,
         "panel": {
-          "width": 0.5,
+          "width": 0.34,
           "position": [
             0,
-            -0.18,
-            0.12
+            -0.13,
+            0.1
           ]
         }
       },

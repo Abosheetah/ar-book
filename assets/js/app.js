@@ -972,12 +972,13 @@
     st = state.tw[t.targetIndex] = { canvas: document.createElement('canvas'), tex: null, mesh: null, holder: byId('ctext-' + t.targetIndex) };
     if (!st.holder) return null;
     st.canvas.width = 1024;
-    st.canvas.height = 512;
+    st.canvas.height = 600;
+    st.aspect = st.canvas.width / st.canvas.height;
     st.tex = new AFRAME.THREE.CanvasTexture(st.canvas);
     st.tex.colorSpace = AFRAME.THREE.SRGBColorSpace;
     var w = t.textStyle.panel.width;
     var mat = new AFRAME.THREE.MeshBasicMaterial({ map: st.tex, transparent: true, opacity: 0, side: AFRAME.THREE.DoubleSide, depthTest: false });
-    st.mesh = new AFRAME.THREE.Mesh(new AFRAME.THREE.PlaneGeometry(w, w / 2), mat);
+    st.mesh = new AFRAME.THREE.Mesh(new AFRAME.THREE.PlaneGeometry(w, w / st.aspect), mat);
     st.holder.setObject3D('mesh', st.mesh);
     return st;
   }
@@ -987,10 +988,10 @@
     if (!st) return;
     var c = st.canvas;
     var ctx = c.getContext('2d');
-    var W = c.width, H = c.height, pad = 44, fs = 44, lh = Math.round(fs * 1.62);
+    var W = c.width, H = c.height, pad = 40;
     ctx.clearRect(0, 0, W, H);
-    var r = 28;
-    ctx.fillStyle = 'rgba(9,17,28,0.92)';
+    var r = 30;
+    ctx.fillStyle = 'rgba(9,17,28,0.93)';
     ctx.strokeStyle = 'rgba(56,189,248,0.9)';
     ctx.lineWidth = 5;
     ctx.beginPath();
@@ -1005,21 +1006,31 @@
     ctx.direction = 'rtl';
     ctx.textAlign = 'right';
     ctx.textBaseline = 'top';
-    ctx.font = '700 34px "Cairo","Noto Sans Arabic",sans-serif';
-    ctx.fillStyle = '#38bdf8';
-    ctx.fillText(t.title || '', W - pad, pad - 6);
 
+    var maxW = W - pad * 2;
+    var availH = H - pad * 2;
+    var fs = 46, lh = 0, lines = [];
+    while (fs >= 22) {
+      ctx.font = '400 ' + fs + 'px "Cairo","Noto Sans Arabic",sans-serif';
+      lines = wrapLines(ctx, text || '', maxW);
+      lh = Math.round(fs * 1.55);
+      if (lines.length * lh <= availH) break;
+      fs -= 2;
+    }
+    if (lines.length * lh > availH) {
+      var keep = Math.max(1, Math.floor(availH / lh));
+      lines = lines.slice(0, keep);
+      lines[keep - 1] = lines[keep - 1].replace(/\s+\S*$/, '') + ' …';
+    }
+    var y = pad + Math.max(0, (availH - lines.length * lh) / 2);
     ctx.font = '400 ' + fs + 'px "Cairo","Noto Sans Arabic",sans-serif';
     ctx.fillStyle = '#eaf2fb';
-    var lines = wrapLines(ctx, text || '', W - pad * 2);
-    var y = pad + 62;
-    var maxLines = Math.floor((H - y - pad) / lh);
-    lines.slice(0, maxLines).forEach(function (l, i) {
+    lines.forEach(function (l, i) {
       ctx.fillText(l, W - pad, y + i * lh);
     });
     if (caretOn) {
       ctx.fillStyle = '#22d3a6';
-      ctx.fillRect(pad, y + Math.min(lines.length, maxLines) * lh - 6, 16, 34);
+      ctx.fillRect(pad, y + lines.length * lh - Math.round(fs * 0.9), 16, Math.round(fs * 0.9));
     }
     st.tex.needsUpdate = true;
   }
@@ -1027,16 +1038,32 @@
   function stopTypewriter() {
     clearInterval(state.twTimer);
     clearTimeout(state.twTimer);
+    clearTimeout(state.twHideTimer);
+    state.twHideTimer = null;
     state.twTimer = null;
   }
 
+  function hideTw(t) {
+    if (!state.twDone) state.twDone = {};
+    state.twDone[t.targetIndex] = Date.now();
+    var holder = byId('ctext-' + t.targetIndex);
+    if (!holder) return;
+    var m = holder.getObject3D('mesh');
+    if (m && m.material) m.material.opacity = 0;
+    holder.setAttribute('visible', false);
+  }
+
   function startTypewriter(t) {
+    if (!state.twDone) state.twDone = {};
+    if (state.twDone[t.targetIndex] && (Date.now() - state.twDone[t.targetIndex]) < 20000) return;
     stopTypewriter();
     var lines = t.lines || [];
     var holder = byId('ctext-' + t.targetIndex);
     if (!holder || !lines.length) return;
     holder.setAttribute('visible', true);
     runEnter(holder, { enter: t.textStyle.panel.enter });
+    clearTimeout(state.twHideTimer);
+    state.twHideTimer = setTimeout(function () { hideTw(t); }, 6500);
     var li = 0, shown = 0, caret = true;
     var cps = Math.max(4, t.textStyle.charsPerSecond);
     var dom = byId('hintLine');
@@ -1050,14 +1077,16 @@
         clearInterval(state.twTimer);
         state.twTimer = null;
         drawTw(t, full, false);
-        if (lines.length > 1) {
+        if (li + 1 < lines.length) {
           state.twTimer = setTimeout(function () {
-            li = (li + 1) % lines.length;
+            li += 1;
             shown = 0;
             setDom();
             drawTw(t, '', true);
             state.twTimer = setInterval(tick, Math.round(1000 / cps));
           }, t.textStyle.holdMs);
+        } else {
+          state.twTimer = setTimeout(function () { hideTw(t); }, 4500);
         }
       }
     }
@@ -1246,6 +1275,7 @@
   }
 
   function hidePanel() {
+    state.twDone = {};
     stopAllAudio();
     stopTypewriter();
     clearInterval(state.clipTimer);
