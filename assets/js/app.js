@@ -410,6 +410,7 @@
     el.helpBtn.addEventListener('click', function () { window.open('docs/add-target.html', '_blank'); });
     bindPanel();
     bindSound();
+    bindTaps();
     setupPWA();
   }
 
@@ -554,6 +555,18 @@
           inner += '<a-entity id="ctext-' + ti + '" billboard position="' + vec(t.textStyle.panel.position) + '" visible="false"></a-entity>';
         }
       }
+
+      (t.hotspots || []).forEach(function (h, k) {
+        var r = h.rect;
+        inner +=
+          '<a-plane id="hs-' + ti + '-' + k + '" class="hotspot" data-ti="' + ti + '" data-hs="' + k + '"' +
+          ' width="' + r[2] + '" height="' + r[3] + '"' +
+          ' position="' + vec([r[0], r[1], 0.03]) + '"' +
+          ' visible="false"' +
+          ' material="shader: flat; transparent: true; opacity: 0.18; side: double; color: #22d3a6; depthTest: false"' +
+          ' animation__pulse="property: material.opacity; from: 0.08; to: 0.32; dir: alternate; loop: true; dur: 1200; easing: easeInOutSine">' +
+          '</a-plane>';
+      });
 
       inner += '<a-entity id="hint-' + ti + '" billboard position="' + vec(t.hintsPanel.position) + '" visible="false"></a-entity>';
 
@@ -1227,6 +1240,75 @@
     updateSoundButtons();
   }
 
+  function showHotspots(t, on) {
+    (t.hotspots || []).forEach(function (h, k) {
+      var elx = byId('hs-' + t.targetIndex + '-' + k);
+      if (elx) elx.setAttribute('visible', !!on);
+    });
+  }
+
+  function openHotspot(ti, k) {
+    var t = null;
+    state.targets.forEach(function (x) { if (x.targetIndex === +ti) t = x; });
+    if (!t || !t.hotspots || !t.hotspots[+k]) return;
+    var h = t.hotspots[+k];
+    state.current = { target: t, index: 0, hint: 0 };
+    byId('panelTitle').textContent = h.label + ' — ' + (t.title || '');
+    var cap = byId('panelCaption');
+    if (cap) cap.textContent = '';
+    byId('dots').innerHTML = '';
+    byId('nextBtn').style.display = 'none';
+    var line = byId('hintLine');
+    if (line) { line.style.display = ''; line.textContent = h.text; line.className = 'hint-line'; }
+    el.panel.classList.remove('hidden');
+    el.scanHint.classList.add('hidden');
+    state.activeHotspot = h;
+    if (h.audio) {
+      if (state.soundOn) playAudio(h.audio, false);
+      else state.pendingAudio = h.audio;
+    }
+    t.lines = [h.text];
+    t.textStyle.panel.position = [h.rect[0], h.rect[1] + h.rect[3] / 2 + 0.11, 0.10];
+    state.twDone = {};
+    startTypewriter(t);
+  }
+
+  function tapHit(clientX, clientY) {
+    if (!state.scene || !state.scene.camera) return;
+    var objs = [];
+    Array.prototype.forEach.call(document.querySelectorAll('.hotspot'), function (elx) {
+      if (elx.getAttribute('visible') !== true) return;
+      var m = elx.getObject3D('mesh');
+      if (m) objs.push(m);
+    });
+    if (!objs.length) return;
+    var ray = new AFRAME.THREE.Raycaster();
+    var v = new AFRAME.THREE.Vector2((clientX / window.innerWidth) * 2 - 1, -(clientY / window.innerHeight) * 2 + 1);
+    ray.setFromCamera(v, state.scene.camera);
+    var hits = ray.intersectObjects(objs, false);
+    if (hits.length) {
+      var o = hits[0].object;
+      var elx = o.el || (o.parent && o.parent.el);
+      if (elx) openHotspot(elx.getAttribute('data-ti'), elx.getAttribute('data-hs'));
+    }
+  }
+
+  function bindTaps() {
+    if (state.tapsBound) return;
+    state.tapsBound = true;
+    document.addEventListener('click', function (ev) {
+      if (!state.scene) return;
+      if (ev.target && ev.target.closest && ev.target.closest('#panel')) return;
+      tapHit(ev.clientX, ev.clientY);
+    });
+    document.addEventListener('touchend', function (ev) {
+      if (!state.scene || !ev.changedTouches || !ev.changedTouches.length) return;
+      if (ev.target && ev.target.closest && ev.target.closest('#panel')) return;
+      var t = ev.changedTouches[0];
+      tapHit(t.clientX, t.clientY);
+    }, { passive: true });
+  }
+
   function onFound(t) {
     clearTimeout(state.lostTimer);
     var same = state.current && state.current.target.targetIndex === t.targetIndex;
@@ -1253,6 +1335,7 @@
         var plist = (t.sprites && t.sprites.length) ? t.sprites : (t.sprite && t.sprite.src ? [t.sprite] : []);
         plist.forEach(function (sp, si) { charSpriteEl(t, sp, si); });
         if (t.lines && t.lines.length) startTypewriter(t);
+        showHotspots(t, true);
         showSlide();
         startSlideCycle();
       }
@@ -1282,6 +1365,7 @@
     clearInterval(state.blinkTimer);
     state.clipTimer = null;
     state.blinkTimer = null;
+    if (state.current) showHotspots(state.current.target, false);
     if (state.current && state.current.target.rig) {
       var rti = state.current.target.targetIndex;
       (state.current.target.rig.parts || []).forEach(function (rp) {

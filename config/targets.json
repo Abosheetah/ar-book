@@ -27,234 +27,6 @@
           "duration": 500
         }
       },
-      "rig": {
-        "cycleMs": 4200,
-        "canvas": [
-          540,
-          605
-        ],
-        "size": [
-          0.26,
-          0.291
-        ],
-        "origin": [
-          0.12,
-          0.1
-        ],
-        "parts": [
-          {
-            "id": "tail",
-            "src": "assets/media/rigs/demo-cat/tail.png",
-            "size": 0.26,
-            "pivot": [
-              110,
-              510
-            ],
-            "z": 0.001,
-            "position": [
-              0.12,
-              0.1,
-              0.001
-            ]
-          },
-          {
-            "id": "body",
-            "src": "assets/media/rigs/demo-cat/body.png",
-            "size": 0.26,
-            "pivot": [
-              270,
-              302
-            ],
-            "z": 0.002,
-            "position": [
-              0.12,
-              0.1,
-              0.002
-            ]
-          },
-          {
-            "id": "book",
-            "src": "assets/media/rigs/demo-cat/book.png",
-            "size": 0.26,
-            "pivot": [
-              275,
-              460
-            ],
-            "z": 0.003,
-            "position": [
-              0.12,
-              0.1,
-              0.003
-            ]
-          },
-          {
-            "id": "arm_left",
-            "src": "assets/media/rigs/demo-cat/arm_left.png",
-            "size": 0.26,
-            "pivot": [
-              160,
-              480
-            ],
-            "z": 0.004,
-            "position": [
-              0.12,
-              0.1,
-              0.004
-            ]
-          },
-          {
-            "id": "arm_right",
-            "src": "assets/media/rigs/demo-cat/arm_right.png",
-            "size": 0.26,
-            "pivot": [
-              380,
-              480
-            ],
-            "z": 0.005,
-            "position": [
-              0.12,
-              0.1,
-              0.005
-            ]
-          },
-          {
-            "id": "head",
-            "src": "assets/media/rigs/demo-cat/head.png",
-            "size": 0.26,
-            "pivot": [
-              275,
-              350
-            ],
-            "z": 0.006,
-            "position": [
-              0.12,
-              0.1,
-              0.006
-            ]
-          },
-          {
-            "id": "eyes_open",
-            "src": "assets/media/rigs/demo-cat/eyes_open.png",
-            "size": 0.26,
-            "pivot": [
-              275,
-              330
-            ],
-            "z": 0.007,
-            "position": [
-              0.12,
-              0.1,
-              0.007
-            ]
-          },
-          {
-            "id": "eyes_closed",
-            "src": "assets/media/rigs/demo-cat/eyes_closed.png",
-            "size": 0.26,
-            "pivot": [
-              275,
-              330
-            ],
-            "z": 0.0075,
-            "position": [
-              0.12,
-              0.1,
-              0.0075
-            ]
-          }
-        ],
-        "clips": [
-          {
-            "name": "breathe",
-            "loop": true,
-            "tracks": [
-              {
-                "part": "body",
-                "property": "scale",
-                "from": [
-                  1,
-                  1,
-                  1
-                ],
-                "to": [
-                  1,
-                  1.02,
-                  1
-                ],
-                "dur": 2400,
-                "dir": "alternate"
-              }
-            ]
-          },
-          {
-            "name": "headTurn",
-            "loop": true,
-            "tracks": [
-              {
-                "part": "head",
-                "property": "rotation",
-                "from": [
-                  0,
-                  0,
-                  -5
-                ],
-                "to": [
-                  0,
-                  0,
-                  5
-                ],
-                "dur": 1800,
-                "dir": "alternate"
-              }
-            ]
-          },
-          {
-            "name": "pageFlip",
-            "loop": false,
-            "tracks": [
-              {
-                "part": "arm_right",
-                "property": "rotation",
-                "from": [
-                  0,
-                  0,
-                  0
-                ],
-                "to": [
-                  0,
-                  0,
-                  -22
-                ],
-                "dur": 500,
-                "dir": "normal",
-                "loop": false
-              }
-            ]
-          },
-          {
-            "name": "bookTilt",
-            "loop": true,
-            "tracks": [
-              {
-                "part": "book",
-                "property": "rotation",
-                "from": [
-                  0,
-                  0,
-                  -2
-                ],
-                "to": [
-                  0,
-                  0,
-                  2
-                ],
-                "dur": 1600,
-                "dir": "alternate"
-              }
-            ]
-          }
-        ]
-      },
       "text": [
         "يحصل الإنسان أيضًا على غذائه من الكائنات الحية، مثل: النباتات والحيوانات."
       ],
@@ -271,38 +43,20 @@
         }
       },
       "audio": "assets/media/audio/p062-dog.mp3",
-      "sprites": [
+      "hotspots": [
         {
-          "src": "assets/media/sprites/p062-dog.png",
-          "size": 0.15,
-          "position": [
-            -0.204,
-            0.05,
-            0.04
-          ],
-          "anchorBottom": true,
-          "enter": {
-            "type": "pop",
-            "duration": 620
-          },
-          "idle": {
-            "type": "sway",
-            "amplitude": 0.05,
-            "speed": 0.9
-          }
+          "label": "الكلب",
+          "text": "يحصل الإنسان أيضًا على غذائه من الكائنات الحية، مثل: النباتات والحيوانات.",
+          "audio": "assets/media/audio/p062-dog.mp3",
+          "rect": [
+            -0.2884,
+            -0.3961,
+            0.1947,
+            0.2201
+          ]
         }
       ],
-      "characters": [
-        {
-          "slug": "p062-dog",
-          "page": 62,
-          "text": [
-            "يحصل الإنسان أيضًا على غذائه من الكائنات الحية، مثل: النباتات والحيوانات."
-          ],
-          "needsReview": true,
-          "audio": "assets/media/audio/p062-dog.mp3"
-        }
-      ]
+      "kind": "page"
     },
     {
       "targetIndex": 1,
@@ -357,245 +111,20 @@
         }
       },
       "audio": "assets/media/audio/p068-cat.mp3",
-      "rig": {
-        "cycleMs": 4200,
-        "canvas": [
-          540,
-          605
-        ],
-        "size": [
-          0.26,
-          0.291
-        ],
-        "origin": [
-          -0.16,
-          0.06
-        ],
-        "parts": [
-          {
-            "id": "tail",
-            "src": "assets/media/rigs/demo-cat/tail.png",
-            "size": 0.26,
-            "pivot": [
-              110,
-              510
-            ],
-            "z": 0.001,
-            "position": [
-              -0.16,
-              0.06,
-              0.001
-            ]
-          },
-          {
-            "id": "body",
-            "src": "assets/media/rigs/demo-cat/body.png",
-            "size": 0.26,
-            "pivot": [
-              270,
-              302
-            ],
-            "z": 0.002,
-            "position": [
-              -0.16,
-              0.06,
-              0.002
-            ]
-          },
-          {
-            "id": "book",
-            "src": "assets/media/rigs/demo-cat/book.png",
-            "size": 0.26,
-            "pivot": [
-              275,
-              460
-            ],
-            "z": 0.003,
-            "position": [
-              -0.16,
-              0.06,
-              0.003
-            ]
-          },
-          {
-            "id": "arm_left",
-            "src": "assets/media/rigs/demo-cat/arm_left.png",
-            "size": 0.26,
-            "pivot": [
-              160,
-              480
-            ],
-            "z": 0.004,
-            "position": [
-              -0.16,
-              0.06,
-              0.004
-            ]
-          },
-          {
-            "id": "arm_right",
-            "src": "assets/media/rigs/demo-cat/arm_right.png",
-            "size": 0.26,
-            "pivot": [
-              380,
-              480
-            ],
-            "z": 0.005,
-            "position": [
-              -0.16,
-              0.06,
-              0.005
-            ]
-          },
-          {
-            "id": "head",
-            "src": "assets/media/rigs/demo-cat/head.png",
-            "size": 0.26,
-            "pivot": [
-              275,
-              350
-            ],
-            "z": 0.006,
-            "position": [
-              -0.16,
-              0.06,
-              0.006
-            ]
-          },
-          {
-            "id": "eyes_open",
-            "src": "assets/media/rigs/demo-cat/eyes_open.png",
-            "size": 0.26,
-            "pivot": [
-              275,
-              330
-            ],
-            "z": 0.007,
-            "position": [
-              -0.16,
-              0.06,
-              0.007
-            ]
-          },
-          {
-            "id": "eyes_closed",
-            "src": "assets/media/rigs/demo-cat/eyes_closed.png",
-            "size": 0.26,
-            "pivot": [
-              275,
-              330
-            ],
-            "z": 0.0075,
-            "position": [
-              -0.16,
-              0.06,
-              0.0075
-            ]
-          }
-        ],
-        "clips": [
-          {
-            "name": "breathe",
-            "loop": true,
-            "tracks": [
-              {
-                "part": "body",
-                "property": "scale",
-                "from": [
-                  1,
-                  1,
-                  1
-                ],
-                "to": [
-                  1,
-                  1.02,
-                  1
-                ],
-                "dur": 2400,
-                "dir": "alternate"
-              }
-            ]
-          },
-          {
-            "name": "headTurn",
-            "loop": true,
-            "tracks": [
-              {
-                "part": "head",
-                "property": "rotation",
-                "from": [
-                  0,
-                  0,
-                  -5
-                ],
-                "to": [
-                  0,
-                  0,
-                  5
-                ],
-                "dur": 1800,
-                "dir": "alternate"
-              }
-            ]
-          },
-          {
-            "name": "pageFlip",
-            "loop": false,
-            "tracks": [
-              {
-                "part": "arm_right",
-                "property": "rotation",
-                "from": [
-                  0,
-                  0,
-                  0
-                ],
-                "to": [
-                  0,
-                  0,
-                  -22
-                ],
-                "dur": 500,
-                "dir": "normal",
-                "loop": false
-              }
-            ]
-          },
-          {
-            "name": "bookTilt",
-            "loop": true,
-            "tracks": [
-              {
-                "part": "book",
-                "property": "rotation",
-                "from": [
-                  0,
-                  0,
-                  -2
-                ],
-                "to": [
-                  0,
-                  0,
-                  2
-                ],
-                "dur": 1600,
-                "dir": "alternate"
-              }
-            ]
-          }
-        ]
-      },
-      "characters": [
+      "hotspots": [
         {
-          "slug": "p068-cat",
-          "page": 68,
-          "text": [
-            "كيف ترتبط الكائنات الحية في نهر النيل، وفي الصحراء؟"
-          ],
-          "needsReview": true,
-          "audio": "assets/media/audio/p068-cat.mp3"
+          "label": "القطة",
+          "text": "كيف ترتبط الكائنات الحية في نهر النيل، وفي الصحراء؟",
+          "audio": "assets/media/audio/p068-cat.mp3",
+          "rect": [
+            -0.2969,
+            -0.4258,
+            0.1989,
+            0.2116
+          ]
         }
-      ]
+      ],
+      "kind": "page"
     },
     {
       "targetIndex": 2,
@@ -619,38 +148,6 @@
           "duration": 500
         }
       },
-      "sprites": [
-        {
-          "src": "assets/media/sprites/p074-rooster.png",
-          "size": 0.16,
-          "position": [
-            -0.221,
-            0.05,
-            0.04
-          ],
-          "anchorBottom": true,
-          "enter": {
-            "type": "pop",
-            "duration": 620
-          },
-          "idle": {
-            "type": "sway",
-            "amplitude": 0.05,
-            "speed": 0.9
-          }
-        }
-      ],
-      "characters": [
-        {
-          "slug": "p074-rooster",
-          "page": 74,
-          "text": [
-            "الأنواع الخمسة من المحاليل أعلاه كلها شفافة وعديمة اللون. كيف يمكننا التمييز بينها؟"
-          ],
-          "needsReview": true,
-          "audio": "assets/media/audio/p074-rooster.mp3"
-        }
-      ],
       "text": [
         "الأنواع الخمسة من المحاليل أعلاه كلها شفافة وعديمة اللون. كيف يمكننا التمييز بينها؟"
       ],
@@ -666,7 +163,21 @@
           ]
         }
       },
-      "audio": "assets/media/audio/p074-rooster.mp3"
+      "audio": "assets/media/audio/p074-rooster.mp3",
+      "hotspots": [
+        {
+          "label": "الديك",
+          "text": "الأنواع الخمسة من المحاليل أعلاه كلها شفافة وعديمة اللون. كيف يمكننا التمييز بينها؟",
+          "audio": "assets/media/audio/p074-rooster.mp3",
+          "rect": [
+            -0.318,
+            -0.4385,
+            0.1989,
+            0.1778
+          ]
+        }
+      ],
+      "kind": "page"
     },
     {
       "targetIndex": 3,
@@ -690,66 +201,6 @@
           "duration": 500
         }
       },
-      "sprites": [
-        {
-          "src": "assets/media/sprites/p082-cat.png",
-          "size": 0.16,
-          "position": [
-            -0.268,
-            0.05,
-            0.04
-          ],
-          "anchorBottom": true,
-          "enter": {
-            "type": "pop",
-            "duration": 620
-          },
-          "idle": {
-            "type": "float",
-            "amplitude": 0.05,
-            "speed": 0.9
-          }
-        },
-        {
-          "src": "assets/media/sprites/p082-dog.png",
-          "size": 0.16,
-          "position": [
-            0.233,
-            0.05,
-            0.045
-          ],
-          "anchorBottom": true,
-          "enter": {
-            "type": "pop",
-            "duration": 620
-          },
-          "idle": {
-            "type": "sway",
-            "amplitude": 0.05,
-            "speed": 0.9
-          }
-        }
-      ],
-      "characters": [
-        {
-          "slug": "p082-cat",
-          "page": 82,
-          "text": [
-            "هناك الكثير من الفقاعات!"
-          ],
-          "needsReview": true,
-          "audio": "assets/media/audio/p082-cat.mp3"
-        },
-        {
-          "slug": "p082-dog",
-          "page": 82,
-          "text": [
-            "أتساءل عما إذا كان هناك محلول مائي يمكنه إذابة الفلزات!"
-          ],
-          "needsReview": true,
-          "audio": "assets/media/audio/p082-dog.mp3"
-        }
-      ],
       "text": [
         "هناك الكثير من الفقاعات!",
         "أتساءل عما إذا كان هناك محلول مائي يمكنه إذابة الفلزات!"
@@ -769,7 +220,32 @@
       "audioSeq": [
         "assets/media/audio/p082-cat.mp3",
         "assets/media/audio/p082-dog.mp3"
-      ]
+      ],
+      "hotspots": [
+        {
+          "label": "القطة",
+          "text": "هناك الكثير من الفقاعات!",
+          "audio": "assets/media/audio/p082-cat.mp3",
+          "rect": [
+            -0.3646,
+            -0.3961,
+            0.1904,
+            0.1989
+          ]
+        },
+        {
+          "label": "الكلب",
+          "text": "أتساءل عما إذا كان هناك محلول مائي يمكنه إذابة الفلزات!",
+          "audio": "assets/media/audio/p082-dog.mp3",
+          "rect": [
+            0.1433,
+            -0.43,
+            0.1862,
+            0.1693
+          ]
+        }
+      ],
+      "kind": "page"
     },
     {
       "targetIndex": 4,
@@ -778,27 +254,6 @@
       "holdMs": 6000,
       "autoPlay": false,
       "kind": "page",
-      "sprites": [
-        {
-          "src": "assets/media/sprites/p064-hen.png",
-          "size": 0.26,
-          "position": [
-            -0.12,
-            0.1,
-            0.06
-          ],
-          "anchorBottom": true,
-          "enter": {
-            "type": "pop",
-            "duration": 620
-          },
-          "idle": {
-            "type": "sway",
-            "amplitude": 5,
-            "speed": 0.9
-          }
-        }
-      ],
       "text": [
         "ترتبط الكائنات الحية، والهواء، والماء بعضها ببعض بروابط غير مرئية."
       ],
@@ -809,22 +264,11 @@
           "width": 0.34,
           "position": [
             0,
-            -0.13,
+            0.3,
             0.1
           ]
         }
       },
-      "characters": [
-        {
-          "slug": "p064-hen",
-          "page": 64,
-          "text": [
-            "ترتبط الكائنات الحية، والهواء، والماء بعضها ببعض بروابط غير مرئية."
-          ],
-          "audio": "assets/media/audio/p064-hen.mp3",
-          "needsReview": true
-        }
-      ],
       "hintsPanel": {
         "width": 0.5,
         "position": [
@@ -837,7 +281,20 @@
           "duration": 500
         }
       },
-      "audio": "assets/media/audio/p064-hen.mp3"
+      "audio": "assets/media/audio/p064-hen.mp3",
+      "hotspots": [
+        {
+          "label": "الفرخة",
+          "text": "ترتبط الكائنات الحية، والهواء، والماء بعضها ببعض بروابط غير مرئية.",
+          "audio": "assets/media/audio/p064-hen.mp3",
+          "rect": [
+            -0.2503,
+            -0.4385,
+            0.2031,
+            0.1693
+          ]
+        }
+      ]
     },
     {
       "targetIndex": 5,
@@ -846,27 +303,6 @@
       "holdMs": 6000,
       "autoPlay": false,
       "kind": "page",
-      "sprites": [
-        {
-          "src": "assets/media/sprites/p076-catdog.png",
-          "size": 0.26,
-          "position": [
-            0.2,
-            0.08,
-            0.06
-          ],
-          "anchorBottom": true,
-          "enter": {
-            "type": "pop",
-            "duration": 620
-          },
-          "idle": {
-            "type": "sway",
-            "amplitude": 5,
-            "speed": 0.9
-          }
-        }
-      ],
       "text": [
         "هل يمكننا استخراج ما ذاب من المحلول؟"
       ],
@@ -877,22 +313,11 @@
           "width": 0.34,
           "position": [
             0,
-            -0.13,
+            0.3,
             0.1
           ]
         }
       },
-      "characters": [
-        {
-          "slug": "p076-catdog",
-          "page": 76,
-          "text": [
-            "هل يمكننا استخراج ما ذاب من المحلول؟"
-          ],
-          "audio": "assets/media/audio/p076-catdog.mp3",
-          "needsReview": true
-        }
-      ],
       "hintsPanel": {
         "width": 0.5,
         "position": [
@@ -905,7 +330,20 @@
           "duration": 500
         }
       },
-      "audio": "assets/media/audio/p076-catdog.mp3"
+      "audio": "assets/media/audio/p076-catdog.mp3",
+      "hotspots": [
+        {
+          "label": "القطة والكلب",
+          "text": "هل يمكننا استخراج ما ذاب من المحلول؟",
+          "audio": "assets/media/audio/p076-catdog.mp3",
+          "rect": [
+            0.0332,
+            -0.4385,
+            0.2666,
+            0.1693
+          ]
+        }
+      ]
     },
     {
       "targetIndex": 6,
@@ -914,27 +352,6 @@
       "holdMs": 6000,
       "autoPlay": false,
       "kind": "page",
-      "sprites": [
-        {
-          "src": "assets/media/sprites/p084-cat.png",
-          "size": 0.26,
-          "position": [
-            -0.13,
-            0.08,
-            0.06
-          ],
-          "anchorBottom": true,
-          "enter": {
-            "type": "pop",
-            "duration": 620
-          },
-          "idle": {
-            "type": "sway",
-            "amplitude": 5,
-            "speed": 0.9
-          }
-        }
-      ],
       "text": [
         "ما تبقّى لم يكن فلزًا أصلًا، بل مسحوقًا جافًا."
       ],
@@ -945,22 +362,11 @@
           "width": 0.34,
           "position": [
             0,
-            -0.13,
+            0.3,
             0.1
           ]
         }
       },
-      "characters": [
-        {
-          "slug": "p084-cat",
-          "page": 84,
-          "text": [
-            "ما تبقّى لم يكن فلزًا أصلًا، بل مسحوقًا جافًا."
-          ],
-          "audio": "assets/media/audio/p084-cat.mp3",
-          "needsReview": true
-        }
-      ],
       "hintsPanel": {
         "width": 0.5,
         "position": [
@@ -973,7 +379,20 @@
           "duration": 500
         }
       },
-      "audio": "assets/media/audio/p084-cat.mp3"
+      "audio": "assets/media/audio/p084-cat.mp3",
+      "hotspots": [
+        {
+          "label": "القطة بالنظارة",
+          "text": "ما تبقّى لم يكن فلزًا أصلًا، بل مسحوقًا جافًا.",
+          "audio": "assets/media/audio/p084-cat.mp3",
+          "rect": [
+            -0.2503,
+            -0.4342,
+            0.1354,
+            0.1651
+          ]
+        }
+      ]
     }
   ],
   "autoDiscover": {
