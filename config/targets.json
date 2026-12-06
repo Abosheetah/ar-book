@@ -264,15 +264,47 @@
         "charsPerSecond": 18,
         "holdMs": 2600,
         "panel": {
-          "width": 0.55,
+          "width": 0.5,
           "position": [
             0,
-            0.3,
+            -0.34,
             0.12
           ]
         }
       },
-      "audio": "assets/media/audio/demo-cat.wav"
+      "audio": "assets/media/audio/demo-cat.wav",
+      "sprites": [
+        {
+          "src": "assets/media/sprites/p062-dog.png",
+          "size": 0.15,
+          "position": [
+            -0.204,
+            -0.08,
+            0.04
+          ],
+          "anchorBottom": true,
+          "enter": {
+            "type": "pop",
+            "duration": 620
+          },
+          "idle": {
+            "type": "sway",
+            "amplitude": 0.05,
+            "speed": 0.9
+          }
+        }
+      ],
+      "characters": [
+        {
+          "slug": "p062-dog",
+          "page": 62,
+          "text": [
+            "يحصل الإنسان أيضًا على غذائه من الكائنات الحية، مثل: النباتات والحيوانات."
+          ],
+          "needsReview": true,
+          "audio": null
+        }
+      ]
     },
     {
       "targetIndex": 1,
@@ -319,10 +351,10 @@
         "charsPerSecond": 18,
         "holdMs": 2600,
         "panel": {
-          "width": 0.55,
+          "width": 0.5,
           "position": [
             0,
-            0.3,
+            -0.34,
             0.12
           ]
         }
@@ -555,7 +587,18 @@
             ]
           }
         ]
-      }
+      },
+      "characters": [
+        {
+          "slug": "p068-cat",
+          "page": 68,
+          "text": [
+            "كيف ترتبط الكائنات الحية في نهر النيل وفي الصحراء؟"
+          ],
+          "needsReview": false,
+          "audio": "assets/media/audio/demo-cat.wav"
+        }
+      ]
     },
     {
       "targetIndex": 2,
@@ -577,6 +620,53 @@
         "enter": {
           "type": "slide",
           "duration": 500
+        }
+      },
+      "sprites": [
+        {
+          "src": "assets/media/sprites/p074-rooster.png",
+          "size": 0.16,
+          "position": [
+            -0.221,
+            -0.08,
+            0.04
+          ],
+          "anchorBottom": true,
+          "enter": {
+            "type": "pop",
+            "duration": 620
+          },
+          "idle": {
+            "type": "sway",
+            "amplitude": 0.05,
+            "speed": 0.9
+          }
+        }
+      ],
+      "characters": [
+        {
+          "slug": "p074-rooster",
+          "page": 74,
+          "text": [
+            "الأنواع الخمسة من المحاليل أعلاه كلها شفافة وعديمة اللون، كيف يمكننا التمييز بينها؟"
+          ],
+          "needsReview": true,
+          "audio": null
+        }
+      ],
+      "text": [
+        "الأنواع الخمسة من المحاليل أعلاه كلها شفافة وعديمة اللون، كيف يمكننا التمييز بينها؟"
+      ],
+      "textStyle": {
+        "charsPerSecond": 20,
+        "holdMs": 2800,
+        "panel": {
+          "width": 0.5,
+          "position": [
+            0,
+            -0.34,
+            0.12
+          ]
         }
       }
     },
@@ -600,6 +690,82 @@
         "enter": {
           "type": "slide",
           "duration": 500
+        }
+      },
+      "sprites": [
+        {
+          "src": "assets/media/sprites/p082-cat.png",
+          "size": 0.16,
+          "position": [
+            -0.268,
+            -0.08,
+            0.04
+          ],
+          "anchorBottom": true,
+          "enter": {
+            "type": "pop",
+            "duration": 620
+          },
+          "idle": {
+            "type": "float",
+            "amplitude": 0.05,
+            "speed": 0.9
+          }
+        },
+        {
+          "src": "assets/media/sprites/p082-dog.png",
+          "size": 0.16,
+          "position": [
+            0.233,
+            -0.08,
+            0.045
+          ],
+          "anchorBottom": true,
+          "enter": {
+            "type": "pop",
+            "duration": 620
+          },
+          "idle": {
+            "type": "sway",
+            "amplitude": 0.05,
+            "speed": 0.9
+          }
+        }
+      ],
+      "characters": [
+        {
+          "slug": "p082-cat",
+          "page": 82,
+          "text": [
+            "هناك الكثير من الفقاعات!"
+          ],
+          "needsReview": true,
+          "audio": null
+        },
+        {
+          "slug": "p082-dog",
+          "page": 82,
+          "text": [
+            "أتساءل عما إذا كان هناك محلول مائي يمكنه إذابة الفلزات!"
+          ],
+          "needsReview": true,
+          "audio": null
+        }
+      ],
+      "text": [
+        "هناك الكثير من الفقاعات!",
+        "أتساءل عما إذا كان هناك محلول مائي يمكنه إذابة الفلزات!"
+      ],
+      "textStyle": {
+        "charsPerSecond": 20,
+        "holdMs": 2800,
+        "panel": {
+          "width": 0.5,
+          "position": [
+            0,
+            -0.34,
+            0.12
+          ]
         }
       }
     }
