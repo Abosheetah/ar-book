@@ -411,6 +411,7 @@
     bindPanel();
     bindSound();
     bindTaps();
+    bindEnergy();
     setupPWA();
   }
 
@@ -556,6 +557,10 @@
         }
       }
 
+      if ((t.hotspots || []).length > 1) {
+        inner += '<a-plane id="energy-' + ti + '" width="0.10" height="0.20" position="0 0 0.06" visible="false"' +
+                 ' material="shader: flat; transparent: true; opacity: 0.95; side: double; color: #22d3a6; depthTest: false"></a-plane>';
+      }
       (t.hotspots || []).forEach(function (h, k) {
         var r = h.rect;
         inner +=
@@ -1247,6 +1252,69 @@
     });
   }
 
+  function motionOn(t, k, on) {
+    var elx = byId('hs-' + t.targetIndex + '-' + k);
+    if (!elx) return;
+    elx.removeAttribute('animation__motion');
+    elx.setAttribute('material', 'opacity', on ? 0.45 : 0.18);
+    if (!on) { elx.setAttribute('rotation', '0 0 0'); elx.setAttribute('scale', '1 1 1'); return; }
+    var h = t.hotspots[k], m = h.motion, r = h.rect;
+    if (!m) return;
+    var sp = num(m.speed, 1);
+    if (m.type === 'hop') {
+      elx.setAttribute('animation__motion', 'property: position; from: ' + vec([r[0], r[1], 0.03]) +
+        '; to: ' + vec([r[0], r[1] + num(m.amp, 0.012), 0.03]) +
+        '; dir: alternate; loop: true; dur: ' + Math.round(700 / sp) + '; easing: easeOutQuad');
+    } else if (m.type === 'sway' || m.type === 'slither') {
+      var a = num(m.amp, 3);
+      elx.setAttribute('animation__motion', 'property: rotation; from: 0 0 ' + (-a) + '; to: 0 0 ' + a +
+        '; dir: alternate; loop: true; dur: ' + Math.round(1400 / sp) + '; easing: easeInOutSine');
+    } else if (m.type === 'flap') {
+      var f = 1 + num(m.amp, 0.03);
+      elx.setAttribute('animation__motion', 'property: scale; from: 1 1 1; to: ' + f + ' ' + f + ' 1' +
+        '; dir: alternate; loop: true; dur: ' + Math.round(520 / sp) + '; easing: easeInOutSine');
+    }
+  }
+
+  function energyPlane(t) {
+    var elx = byId('energy-' + t.targetIndex);
+    if (!elx) return null;
+    var m = elx.getObject3D('mesh');
+    if (m && m.material && m.material.map) return elx;
+    var cv = document.createElement('canvas');
+    cv.width = 128; cv.height = 256;
+    var ctx = cv.getContext('2d');
+    ctx.fillStyle = '#22d3a6';
+    ctx.strokeStyle = 'rgba(6,20,30,0.85)';
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.moveTo(64, 8); ctx.lineTo(120, 96); ctx.lineTo(88, 96); ctx.lineTo(88, 246);
+    ctx.lineTo(40, 246); ctx.lineTo(40, 96); ctx.lineTo(8, 96);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    var tex = new AFRAME.THREE.CanvasTexture(cv);
+    tex.colorSpace = AFRAME.THREE.SRGBColorSpace;
+    elx.setObject3D('mesh', new AFRAME.THREE.Mesh(new AFRAME.THREE.PlaneGeometry(0.10, 0.20),
+      new AFRAME.THREE.MeshBasicMaterial({ map: tex, transparent: true, depthTest: false, side: AFRAME.THREE.DoubleSide })));
+    return elx;
+  }
+
+  function toggleEnergy(t, on) {
+    var elx = energyPlane(t);
+    if (!elx) return;
+    elx.removeAttribute('animation__energy');
+    if (!on) { elx.setAttribute('visible', false); state.energyOn = false; return; }
+    var hs = t.hotspots || [];
+    var lo = hs[0].rect, hi = hs[hs.length - 1].rect;
+    var y0 = lo[1], y1 = hi[1] + hi[3];
+    var x = hi[0];
+    elx.setAttribute('visible', true);
+    elx.setAttribute('position', vec([x, y0, 0.06]));
+    elx.setAttribute('animation__energy',
+      'property: position; from: ' + vec([x, y0, 0.06]) + '; to: ' + vec([x, y1, 0.06]) +
+      '; dur: 2800; loop: true; easing: linear');
+    state.energyOn = true;
+  }
+
   function openHotspot(ti, k) {
     var t = null;
     state.targets.forEach(function (x) { if (x.targetIndex === +ti) t = x; });
@@ -1267,6 +1335,13 @@
       if (state.soundOn) playAudio(h.audio, false);
       else state.pendingAudio = h.audio;
     }
+    if (state.activeHotspot && state.activeHotspot.target) motionOn(state.activeHotspot.target, state.activeHotspot.k, false);
+    motionOn(t, +k, true);
+    state.activeHotspot = h;
+    state.activeHotspot.target = t;
+    state.activeHotspot.k = +k;
+    var eb = byId('energyBtn');
+    if (eb) eb.style.display = (t.hotspots.length > 1) ? '' : 'none';
     t.lines = [h.text];
     t.textStyle.panel.position = [h.rect[0], h.rect[1] + h.rect[3] / 2 + 0.11, 0.10];
     state.twDone = {};
@@ -1291,6 +1366,17 @@
       var elx = o.el || (o.parent && o.parent.el);
       if (elx) openHotspot(elx.getAttribute('data-ti'), elx.getAttribute('data-hs'));
     }
+  }
+
+  function bindEnergy() {
+    var eb = byId('energyBtn');
+    if (!eb) return;
+    eb.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      var t = state.activeHotspot && state.activeHotspot.target;
+      if (!t) return;
+      toggleEnergy(t, !state.energyOn);
+    });
   }
 
   function bindTaps() {
@@ -1358,6 +1444,12 @@
   }
 
   function hidePanel() {
+    if (state.activeHotspot && state.activeHotspot.target) {
+      motionOn(state.activeHotspot.target, state.activeHotspot.k, false);
+      toggleEnergy(state.activeHotspot.target, false);
+    }
+    var eb0 = byId('energyBtn');
+    if (eb0) eb0.style.display = 'none';
     state.twDone = {};
     stopAllAudio();
     stopTypewriter();

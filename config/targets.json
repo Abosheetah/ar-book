@@ -393,6 +393,95 @@
           ]
         }
       ]
+    },
+    {
+      "targetIndex": 7,
+      "title": "الدرس الأول: هرم الطاقة — صفحة ٧٢",
+      "kind": "page",
+      "holdMs": 6000,
+      "autoPlay": false,
+      "hotspots": [
+        {
+          "label": "المنتجون (النباتات)",
+          "text": "النباتات هي أول مستوى في الهرم: بتصنع غذاءها بنفسها من ضوء الشمس.",
+          "audio": "assets/media/audio/pyr-producers.mp3",
+          "rect": [
+            -0.208,
+            0.08,
+            0.3512,
+            0.1079
+          ],
+          "motion": {
+            "type": "sway",
+            "amp": 3,
+            "speed": 1
+          }
+        },
+        {
+          "label": "المستهلكات الأولية (آكلات الأعشاب)",
+          "text": "الأرنب والغزال والفأر بيتغذّوا على النباتات مباشرة.",
+          "audio": "assets/media/audio/pyr-primary.mp3",
+          "rect": [
+            -0.153,
+            0.1519,
+            0.237,
+            0.0762
+          ],
+          "motion": {
+            "type": "hop",
+            "amp": 0.012,
+            "speed": 1.1
+          }
+        },
+        {
+          "label": "المستهلكات الثانوية (آكلات اللحوم)",
+          "text": "الثعبان والثعلب والطيور بيتغذّوا على آكلات الأعشاب.",
+          "audio": "assets/media/audio/pyr-secondary.mp3",
+          "rect": [
+            -0.0789,
+            0.207,
+            0.1354,
+            0.0614
+          ],
+          "motion": {
+            "type": "slither",
+            "amp": 3,
+            "speed": 1.2
+          }
+        },
+        {
+          "label": "المفترسات العليا",
+          "text": "النسر في قمة الهرم، ومفيش كائن بيتغذّى عليه في السلسلة دي.",
+          "audio": "assets/media/audio/pyr-top.mp3",
+          "rect": [
+            -0.0451,
+            0.2577,
+            0.0973,
+            0.0487
+          ],
+          "motion": {
+            "type": "flap",
+            "amp": 0.03,
+            "speed": 1.4
+          }
+        }
+      ],
+      "energyPath": {
+        "label": "مسار الطاقة",
+        "text": "الطاقة بتنتقل من مستوى للي فوقه، وبتقلّ كل ما طلعنا."
+      },
+      "hintsPanel": {
+        "width": 0.5,
+        "position": [
+          0,
+          -0.34,
+          0.1
+        ],
+        "enter": {
+          "type": "pop",
+          "duration": 500
+        }
+      }
     }
   ],
   "autoDiscover": {
