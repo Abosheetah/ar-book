@@ -821,7 +821,7 @@
           "text": [
             "ترتبط الكائنات الحية، والهواء، والماء بعضها ببعض بروابط غير مرئية."
           ],
-          "audio": null,
+          "audio": "assets/media/audio/p064-hen.mp3",
           "needsReview": true
         }
       ],
@@ -836,7 +836,8 @@
           "type": "pop",
           "duration": 500
         }
-      }
+      },
+      "audio": "assets/media/audio/p064-hen.mp3"
     },
     {
       "targetIndex": 5,
@@ -888,7 +889,7 @@
           "text": [
             "هل يمكننا استخراج ما ذاب من المحلول؟"
           ],
-          "audio": null,
+          "audio": "assets/media/audio/p076-catdog.mp3",
           "needsReview": true
         }
       ],
@@ -903,7 +904,8 @@
           "type": "pop",
           "duration": 500
         }
-      }
+      },
+      "audio": "assets/media/audio/p076-catdog.mp3"
     },
     {
       "targetIndex": 6,
@@ -955,7 +957,7 @@
           "text": [
             "ما تبقّى لم يكن فلزًا أصلًا، بل مسحوقًا جافًا."
           ],
-          "audio": null,
+          "audio": "assets/media/audio/p084-cat.mp3",
           "needsReview": true
         }
       ],
@@ -970,7 +972,8 @@
           "type": "pop",
           "duration": 500
         }
-      }
+      },
+      "audio": "assets/media/audio/p084-cat.mp3"
     }
   ],
   "autoDiscover": {
