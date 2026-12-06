@@ -1,613 +1,651 @@
 {
-  "appTitle": "الكتاب في الواقع المعزز",
-  "appSubtitle": "وجّه كاميرا الموبايل على المكان المحدد في الكتاب، فتطلع لك الصور مجسّمة والتلميحات.",
-  "scanHint": "وجّه الكاميرا على المكان المحدد في الكتاب",
-  "mindFile": "assets/targets/book.mind",
-  "lostGraceMs": 2200,
-  "targets": [
-    {
-      "targetIndex": 0,
-      "lesson": "الدرس الأول",
-      "lessonAliases": [
-        "السلاسل الغذائية",
-        "السلسلة الغذائية"
-      ],
-      "title": "الدرس الأول: السلاسل الغذائية — صفحة ٦٢",
-      "holdMs": 6000,
-      "autoPlay": false,
-      "hintsPanel": {
-        "width": 0.62,
-        "position": [
-          0,
-          -0.34,
-          0.1
-        ],
-        "enter": {
-          "type": "slide",
-          "duration": 500
-        }
-      },
-      "text": [
-        "يحصل الإنسان أيضًا على غذائه من الكائنات الحية، مثل: النباتات والحيوانات."
-      ],
-      "textStyle": {
-        "charsPerSecond": 18,
-        "holdMs": 2600,
-        "panel": {
-          "width": 0.5,
-          "position": [
-            0,
-            0.52,
-            0.12
-          ]
-        }
-      },
-      "audio": "assets/media/audio/p062-dog.mp3",
-      "hotspots": [
-        {
-          "label": "الكلب",
-          "text": "يحصل الإنسان أيضًا على غذائه من الكائنات الحية، مثل: النباتات والحيوانات.",
-          "audio": "assets/media/audio/p062-dog.mp3",
-          "rect": [
-            -0.2884,
-            -0.3961,
-            0.1947,
-            0.2201
-          ]
-        }
-      ],
-      "kind": "page"
-    },
-    {
-      "targetIndex": 1,
-      "lesson": "الدرس الأول",
-      "lessonAliases": [
-        "السلاسل الغذائية",
-        "السلسلة الغذائية"
-      ],
-      "title": "الدرس الأول: السلاسل الغذائية في مصر — صفحة ٦٨",
-      "holdMs": 6000,
-      "autoPlay": true,
-      "hintsPanel": {
-        "width": 0.62,
-        "position": [
-          0,
-          -0.34,
-          0.1
-        ],
-        "enter": {
-          "type": "slide",
-          "duration": 500
-        }
-      },
-      "sprite": {
-        "src": "assets/media/sprites/demo-cat.png",
-        "size": 0.16,
-        "position": [
-          -0.2,
-          -0.4,
-          0.03
-        ],
-        "anchorBottom": true,
-        "idle": {
-          "type": "breathe",
-          "amplitude": 0.04,
-          "speed": 0.9
-        }
-      },
-      "text": [
-        "كيف ترتبط الكائنات الحية في نهر النيل، وفي الصحراء؟"
-      ],
-      "textStyle": {
-        "charsPerSecond": 18,
-        "holdMs": 2600,
-        "panel": {
-          "width": 0.55,
-          "position": [
-            0,
-            0.52,
-            0.12
-          ]
-        }
-      },
-      "audio": "assets/media/audio/p068-cat.mp3",
-      "hotspots": [
-        {
-          "label": "القطة",
-          "text": "كيف ترتبط الكائنات الحية في نهر النيل، وفي الصحراء؟",
-          "audio": "assets/media/audio/p068-cat.mp3",
-          "rect": [
-            -0.2969,
-            -0.4258,
-            0.1989,
-            0.2116
-          ]
-        }
-      ],
-      "kind": "page"
-    },
-    {
-      "targetIndex": 2,
-      "lesson": "الدرس الثاني",
-      "lessonAliases": [
-        "تصنيف المحاليل",
-        "خصائص المحاليل"
-      ],
-      "title": "الدرس الثاني: تصنيف المحاليل — صفحة ٧٤",
-      "holdMs": 6000,
-      "autoPlay": true,
-      "hintsPanel": {
-        "width": 0.62,
-        "position": [
-          0,
-          -0.34,
-          0.1
-        ],
-        "enter": {
-          "type": "slide",
-          "duration": 500
-        }
-      },
-      "text": [
-        "الأنواع الخمسة من المحاليل أعلاه كلها شفافة وعديمة اللون. كيف يمكننا التمييز بينها؟"
-      ],
-      "textStyle": {
-        "charsPerSecond": 20,
-        "holdMs": 2800,
-        "panel": {
-          "width": 0.5,
-          "position": [
-            0,
-            0.52,
-            0.12
-          ]
-        }
-      },
-      "audio": "assets/media/audio/p074-rooster.mp3",
-      "hotspots": [
-        {
-          "label": "الديك",
-          "text": "الأنواع الخمسة من المحاليل أعلاه كلها شفافة وعديمة اللون. كيف يمكننا التمييز بينها؟",
-          "audio": "assets/media/audio/p074-rooster.mp3",
-          "rect": [
-            -0.318,
-            -0.4385,
-            0.1989,
-            0.1778
-          ]
-        }
-      ],
-      "kind": "page"
-    },
-    {
-      "targetIndex": 3,
-      "lesson": "الدرس الثالث",
-      "lessonAliases": [
-        "المحاليل المائية والفلزات",
-        "تفاعل المحاليل مع الفلزات"
-      ],
-      "title": "الدرس الثالث: المحاليل المائية والفلزات — صفحة ٨٢",
-      "holdMs": 6000,
-      "autoPlay": true,
-      "hintsPanel": {
-        "width": 0.62,
-        "position": [
-          0,
-          -0.34,
-          0.1
-        ],
-        "enter": {
-          "type": "slide",
-          "duration": 500
-        }
-      },
-      "text": [
-        "هناك الكثير من الفقاعات!",
-        "أتساءل عما إذا كان هناك محلول مائي يمكنه إذابة الفلزات!"
-      ],
-      "textStyle": {
-        "charsPerSecond": 20,
-        "holdMs": 2800,
-        "panel": {
-          "width": 0.5,
-          "position": [
-            0,
-            0.52,
-            0.12
-          ]
-        }
-      },
-      "audioSeq": [
-        "assets/media/audio/p082-cat.mp3",
-        "assets/media/audio/p082-dog.mp3"
-      ],
-      "hotspots": [
-        {
-          "label": "القطة",
-          "text": "هناك الكثير من الفقاعات!",
-          "audio": "assets/media/audio/p082-cat.mp3",
-          "rect": [
-            -0.3646,
-            -0.3961,
-            0.1904,
-            0.1989
-          ]
-        },
-        {
-          "label": "الكلب",
-          "text": "أتساءل عما إذا كان هناك محلول مائي يمكنه إذابة الفلزات!",
-          "audio": "assets/media/audio/p082-dog.mp3",
-          "rect": [
-            0.1433,
-            -0.43,
-            0.1862,
-            0.1693
-          ]
-        }
-      ],
-      "kind": "page"
-    },
-    {
-      "targetIndex": 4,
-      "title": "الدرس الأول: كيف ترتبط الكائنات الحية من خلال الهواء والماء — صفحة ٦٤",
-      "page": 64,
-      "holdMs": 6000,
-      "autoPlay": false,
-      "kind": "page",
-      "text": [
-        "ترتبط الكائنات الحية، والهواء، والماء بعضها ببعض بروابط غير مرئية."
-      ],
-      "textStyle": {
-        "charsPerSecond": 18,
-        "holdMs": 3000,
-        "panel": {
-          "width": 0.34,
-          "position": [
-            0,
-            0.3,
-            0.1
-          ]
-        }
-      },
-      "hintsPanel": {
-        "width": 0.5,
-        "position": [
-          0,
-          -0.34,
-          0.1
-        ],
-        "enter": {
-          "type": "pop",
-          "duration": 500
-        }
-      },
-      "audio": "assets/media/audio/p064-hen.mp3",
-      "hotspots": [
-        {
-          "label": "الفرخة",
-          "text": "ترتبط الكائنات الحية، والهواء، والماء بعضها ببعض بروابط غير مرئية.",
-          "audio": "assets/media/audio/p064-hen.mp3",
-          "rect": [
-            -0.2503,
-            -0.4385,
-            0.2031,
-            0.1693
-          ]
-        }
-      ]
-    },
-    {
-      "targetIndex": 5,
-      "title": "الدرس الثاني: ما الذي يذوب في محلول شفاف — صفحة ٧٦",
-      "page": 76,
-      "holdMs": 6000,
-      "autoPlay": false,
-      "kind": "page",
-      "text": [
-        "هل يمكننا استخراج ما ذاب من المحلول؟"
-      ],
-      "textStyle": {
-        "charsPerSecond": 18,
-        "holdMs": 3000,
-        "panel": {
-          "width": 0.34,
-          "position": [
-            0,
-            0.3,
-            0.1
-          ]
-        }
-      },
-      "hintsPanel": {
-        "width": 0.5,
-        "position": [
-          0,
-          -0.34,
-          0.1
-        ],
-        "enter": {
-          "type": "pop",
-          "duration": 500
-        }
-      },
-      "audio": "assets/media/audio/p076-catdog.mp3",
-      "hotspots": [
-        {
-          "label": "القطة والكلب",
-          "text": "هل يمكننا استخراج ما ذاب من المحلول؟",
-          "audio": "assets/media/audio/p076-catdog.mp3",
-          "rect": [
-            0.0332,
-            -0.4385,
-            0.2666,
-            0.1693
-          ]
-        }
-      ]
-    },
-    {
-      "targetIndex": 6,
-      "title": "الدرس الثالث: تبخير السائل المذاب — صفحة ٨٤",
-      "page": 84,
-      "holdMs": 6000,
-      "autoPlay": false,
-      "kind": "page",
-      "text": [
-        "ما تبقّى لم يكن فلزًا أصلًا، بل مسحوقًا جافًا."
-      ],
-      "textStyle": {
-        "charsPerSecond": 18,
-        "holdMs": 3000,
-        "panel": {
-          "width": 0.34,
-          "position": [
-            0,
-            0.3,
-            0.1
-          ]
-        }
-      },
-      "hintsPanel": {
-        "width": 0.5,
-        "position": [
-          0,
-          -0.34,
-          0.1
-        ],
-        "enter": {
-          "type": "pop",
-          "duration": 500
-        }
-      },
-      "audio": "assets/media/audio/p084-cat.mp3",
-      "hotspots": [
-        {
-          "label": "القطة بالنظارة",
-          "text": "ما تبقّى لم يكن فلزًا أصلًا، بل مسحوقًا جافًا.",
-          "audio": "assets/media/audio/p084-cat.mp3",
-          "rect": [
-            -0.2503,
-            -0.4342,
-            0.1354,
-            0.1651
-          ]
-        }
-      ]
-    },
-    {
-      "targetIndex": 7,
-      "title": "الدرس الأول: هرم الطاقة — صفحة ٧٢",
-      "kind": "page",
-      "holdMs": 6000,
-      "autoPlay": false,
-      "hotspots": [
-        {
-          "label": "المنتجون (النباتات)",
-          "text": "النباتات هي أول مستوى في الهرم: بتصنع غذاءها بنفسها من ضوء الشمس.",
-          "audio": "assets/media/audio/pyr-producers.mp3",
-          "rect": [
-            -0.208,
-            0.08,
-            0.3512,
-            0.1079
-          ],
-          "motion": {
-            "type": "sway",
-            "amp": 3,
-            "speed": 1
-          }
-        },
-        {
-          "label": "المستهلكات الأولية (آكلات الأعشاب)",
-          "text": "الأرنب والغزال والفأر بيتغذّوا على النباتات مباشرة.",
-          "audio": "assets/media/audio/pyr-primary.mp3",
-          "rect": [
-            -0.153,
-            0.1519,
-            0.237,
-            0.0762
-          ],
-          "motion": {
-            "type": "hop",
-            "amp": 0.012,
-            "speed": 1.1
-          }
-        },
-        {
-          "label": "المستهلكات الثانوية (آكلات اللحوم)",
-          "text": "الثعبان والثعلب والطيور بيتغذّوا على آكلات الأعشاب.",
-          "audio": "assets/media/audio/pyr-secondary.mp3",
-          "rect": [
-            -0.0789,
-            0.207,
-            0.1354,
-            0.0614
-          ],
-          "motion": {
-            "type": "slither",
-            "amp": 3,
-            "speed": 1.2
-          }
-        },
-        {
-          "label": "المفترسات العليا",
-          "text": "النسر في قمة الهرم، ومفيش كائن بيتغذّى عليه في السلسلة دي.",
-          "audio": "assets/media/audio/pyr-top.mp3",
-          "rect": [
-            -0.0451,
-            0.2577,
-            0.0973,
-            0.0487
-          ],
-          "motion": {
-            "type": "flap",
-            "amp": 0.03,
-            "speed": 1.4
-          }
-        }
-      ],
-      "energyPath": {
-        "label": "مسار الطاقة",
-        "text": "الطاقة بتنتقل من مستوى للي فوقه، وبتقلّ كل ما طلعنا."
-      },
-      "hintsPanel": {
-        "width": 0.5,
-        "position": [
-          0,
-          -0.34,
-          0.1
-        ],
-        "enter": {
-          "type": "pop",
-          "duration": 500
-        }
-      },
-      "animals": [
-        {
-          "src": "assets/media/animals/rabbit.png",
-          "size": 0.0414,
-          "position": [
-            -0.1488,
-            0.1456,
-            0.045
-          ],
-          "motion": {
-            "type": "hop",
-            "amp": 0.02,
-            "speed": 1.5
-          },
-          "level": 1
-        },
-        {
-          "src": "assets/media/animals/deer.png",
-          "size": 0.0578,
-          "position": [
-            -0.0683,
-            0.1498,
-            0.044
-          ],
-          "motion": {
-            "type": "walk",
-            "amp": 0.016,
-            "speed": 0.8
-          },
-          "level": 1
-        },
-        {
-          "src": "assets/media/animals/mouse.png",
-          "size": 0.0377,
-          "position": [
-            0.0248,
-            0.1371,
-            0.046
-          ],
-          "motion": {
-            "type": "run",
-            "amp": 0.022,
-            "speed": 1.8
-          },
-          "level": 1
-        },
-        {
-          "src": "assets/media/animals/hopper.png",
-          "size": 0.0342,
-          "position": [
-            -0.0959,
-            0.1414,
-            0.043
-          ],
-          "motion": {
-            "type": "hop",
-            "amp": 0.016,
-            "speed": 1.2
-          },
-          "level": 1
-        },
-        {
-          "src": "assets/media/animals/snake.png",
-          "size": 0.045,
-          "position": [
-            -0.081,
-            0.2048,
-            0.045
-          ],
-          "motion": {
-            "type": "slither",
-            "amp": 4,
-            "speed": 1.2
-          },
-          "level": 2
-        },
-        {
-          "src": "assets/media/animals/fox.png",
-          "size": 0.0522,
-          "position": [
-            -0.0049,
-            0.2006,
-            0.044
-          ],
-          "motion": {
-            "type": "run",
-            "amp": 0.018,
-            "speed": 1.4
-          },
-          "level": 2
-        },
-        {
-          "src": "assets/media/animals/eagle.png",
-          "size": 0.054,
-          "position": [
-            -0.0303,
-            0.2577,
-            0.045
-          ],
-          "motion": {
-            "type": "flap",
-            "amp": 0.06,
-            "speed": 1.2
-          },
-          "level": 3
-        }
-      ],
-      "autoplay": {
-        "enabled": true,
-        "resume": true
-      }
+ "appTitle": "الكتاب في الواقع المعزز",
+ "appSubtitle": "وجّه كاميرا الموبايل على المكان المحدد في الكتاب، فتطلع لك الصور مجسّمة والتلميحات.",
+ "scanHint": "وجّه الكاميرا على المكان المحدد في الكتاب",
+ "mindFile": "assets/targets/book.mind",
+ "lostGraceMs": 2200,
+ "targets": [
+  {
+   "targetIndex": 0,
+   "lesson": "الدرس الأول",
+   "lessonAliases": [
+    "السلاسل الغذائية",
+    "السلسلة الغذائية"
+   ],
+   "title": "الدرس الأول: السلاسل الغذائية — صفحة ٦٢",
+   "holdMs": 6000,
+   "autoPlay": false,
+   "hintsPanel": {
+    "width": 0.62,
+    "position": [
+     0,
+     -0.34,
+     0.1
+    ],
+    "enter": {
+     "type": "slide",
+     "duration": 500
     }
-  ],
-  "autoDiscover": {
+   },
+   "text": [
+    "يحصل الإنسان أيضًا على غذائه من الكائنات الحية، مثل: النباتات والحيوانات."
+   ],
+   "textStyle": {
+    "charsPerSecond": 18,
+    "holdMs": 2600,
+    "panel": {
+     "width": 0.5,
+     "position": [
+      0,
+      0.52,
+      0.12
+     ]
+    }
+   },
+   "audio": "assets/media/audio/p062-dog.mp3",
+   "hotspots": [
+    {
+     "label": "الكلب",
+     "text": "يحصل الإنسان أيضًا على غذائه من الكائنات الحية، مثل: النباتات والحيوانات.",
+     "audio": "assets/media/audio/p062-dog.mp3",
+     "rect": [
+      -0.2884,
+      -0.3961,
+      0.1947,
+      0.2201
+     ]
+    }
+   ],
+   "kind": "page"
+  },
+  {
+   "targetIndex": 1,
+   "lesson": "الدرس الأول",
+   "lessonAliases": [
+    "السلاسل الغذائية",
+    "السلسلة الغذائية"
+   ],
+   "title": "الدرس الأول: السلاسل الغذائية في مصر — صفحة ٦٨",
+   "holdMs": 6000,
+   "autoPlay": true,
+   "hintsPanel": {
+    "width": 0.62,
+    "position": [
+     0,
+     -0.34,
+     0.1
+    ],
+    "enter": {
+     "type": "slide",
+     "duration": 500
+    }
+   },
+   "sprite": {
+    "src": "assets/media/sprites/demo-cat.png",
+    "size": 0.16,
+    "position": [
+     -0.2,
+     -0.4,
+     0.03
+    ],
+    "anchorBottom": true,
+    "idle": {
+     "type": "breathe",
+     "amplitude": 0.04,
+     "speed": 0.9
+    }
+   },
+   "text": [
+    "كيف ترتبط الكائنات الحية في نهر النيل، وفي الصحراء؟"
+   ],
+   "textStyle": {
+    "charsPerSecond": 18,
+    "holdMs": 2600,
+    "panel": {
+     "width": 0.55,
+     "position": [
+      0,
+      0.52,
+      0.12
+     ]
+    }
+   },
+   "audio": "assets/media/audio/p068-cat.mp3",
+   "hotspots": [
+    {
+     "label": "القطة",
+     "text": "كيف ترتبط الكائنات الحية في نهر النيل، وفي الصحراء؟",
+     "audio": "assets/media/audio/p068-cat.mp3",
+     "rect": [
+      -0.2969,
+      -0.4258,
+      0.1989,
+      0.2116
+     ]
+    }
+   ],
+   "kind": "page"
+  },
+  {
+   "targetIndex": 2,
+   "lesson": "الدرس الثاني",
+   "lessonAliases": [
+    "تصنيف المحاليل",
+    "خصائص المحاليل"
+   ],
+   "title": "الدرس الثاني: تصنيف المحاليل — صفحة ٧٤",
+   "holdMs": 6000,
+   "autoPlay": true,
+   "hintsPanel": {
+    "width": 0.62,
+    "position": [
+     0,
+     -0.34,
+     0.1
+    ],
+    "enter": {
+     "type": "slide",
+     "duration": 500
+    }
+   },
+   "text": [
+    "الأنواع الخمسة من المحاليل أعلاه كلها شفافة وعديمة اللون. كيف يمكننا التمييز بينها؟"
+   ],
+   "textStyle": {
+    "charsPerSecond": 20,
+    "holdMs": 2800,
+    "panel": {
+     "width": 0.5,
+     "position": [
+      0,
+      0.52,
+      0.12
+     ]
+    }
+   },
+   "audio": "assets/media/audio/p074-rooster.mp3",
+   "hotspots": [
+    {
+     "label": "الديك",
+     "text": "الأنواع الخمسة من المحاليل أعلاه كلها شفافة وعديمة اللون. كيف يمكننا التمييز بينها؟",
+     "audio": "assets/media/audio/p074-rooster.mp3",
+     "rect": [
+      -0.318,
+      -0.4385,
+      0.1989,
+      0.1778
+     ]
+    }
+   ],
+   "kind": "page"
+  },
+  {
+   "targetIndex": 3,
+   "lesson": "الدرس الثالث",
+   "lessonAliases": [
+    "المحاليل المائية والفلزات",
+    "تفاعل المحاليل مع الفلزات"
+   ],
+   "title": "الدرس الثالث: المحاليل المائية والفلزات — صفحة ٨٢",
+   "holdMs": 6000,
+   "autoPlay": true,
+   "hintsPanel": {
+    "width": 0.62,
+    "position": [
+     0,
+     -0.34,
+     0.1
+    ],
+    "enter": {
+     "type": "slide",
+     "duration": 500
+    }
+   },
+   "text": [
+    "هناك الكثير من الفقاعات!",
+    "أتساءل عما إذا كان هناك محلول مائي يمكنه إذابة الفلزات!"
+   ],
+   "textStyle": {
+    "charsPerSecond": 20,
+    "holdMs": 2800,
+    "panel": {
+     "width": 0.5,
+     "position": [
+      0,
+      0.52,
+      0.12
+     ]
+    }
+   },
+   "audioSeq": [
+    "assets/media/audio/p082-cat.mp3",
+    "assets/media/audio/p082-dog.mp3"
+   ],
+   "hotspots": [
+    {
+     "label": "القطة",
+     "text": "هناك الكثير من الفقاعات!",
+     "audio": "assets/media/audio/p082-cat.mp3",
+     "rect": [
+      -0.3646,
+      -0.3961,
+      0.1904,
+      0.1989
+     ]
+    },
+    {
+     "label": "الكلب",
+     "text": "أتساءل عما إذا كان هناك محلول مائي يمكنه إذابة الفلزات!",
+     "audio": "assets/media/audio/p082-dog.mp3",
+     "rect": [
+      0.1433,
+      -0.43,
+      0.1862,
+      0.1693
+     ]
+    }
+   ],
+   "kind": "page"
+  },
+  {
+   "targetIndex": 4,
+   "title": "الدرس الأول: كيف ترتبط الكائنات الحية من خلال الهواء والماء — صفحة ٦٤",
+   "page": 64,
+   "holdMs": 6000,
+   "autoPlay": false,
+   "kind": "page",
+   "text": [
+    "ترتبط الكائنات الحية، والهواء، والماء بعضها ببعض بروابط غير مرئية."
+   ],
+   "textStyle": {
+    "charsPerSecond": 18,
+    "holdMs": 3000,
+    "panel": {
+     "width": 0.34,
+     "position": [
+      0,
+      0.3,
+      0.1
+     ]
+    }
+   },
+   "hintsPanel": {
+    "width": 0.5,
+    "position": [
+     0,
+     -0.34,
+     0.1
+    ],
+    "enter": {
+     "type": "pop",
+     "duration": 500
+    }
+   },
+   "audio": "assets/media/audio/p064-hen.mp3",
+   "hotspots": [
+    {
+     "label": "الفرخة",
+     "text": "ترتبط الكائنات الحية، والهواء، والماء بعضها ببعض بروابط غير مرئية.",
+     "audio": "assets/media/audio/p064-hen.mp3",
+     "rect": [
+      -0.2503,
+      -0.4385,
+      0.2031,
+      0.1693
+     ]
+    }
+   ]
+  },
+  {
+   "targetIndex": 5,
+   "title": "الدرس الثاني: ما الذي يذوب في محلول شفاف — صفحة ٧٦",
+   "page": 76,
+   "holdMs": 6000,
+   "autoPlay": false,
+   "kind": "page",
+   "text": [
+    "هل يمكننا استخراج ما ذاب من المحلول؟"
+   ],
+   "textStyle": {
+    "charsPerSecond": 18,
+    "holdMs": 3000,
+    "panel": {
+     "width": 0.34,
+     "position": [
+      0,
+      0.3,
+      0.1
+     ]
+    }
+   },
+   "hintsPanel": {
+    "width": 0.5,
+    "position": [
+     0,
+     -0.34,
+     0.1
+    ],
+    "enter": {
+     "type": "pop",
+     "duration": 500
+    }
+   },
+   "audio": "assets/media/audio/p076-catdog.mp3",
+   "hotspots": [
+    {
+     "label": "القطة والكلب",
+     "text": "هل يمكننا استخراج ما ذاب من المحلول؟",
+     "audio": "assets/media/audio/p076-catdog.mp3",
+     "rect": [
+      0.0332,
+      -0.4385,
+      0.2666,
+      0.1693
+     ]
+    }
+   ]
+  },
+  {
+   "targetIndex": 6,
+   "title": "الدرس الثالث: تبخير السائل المذاب — صفحة ٨٤",
+   "page": 84,
+   "holdMs": 6000,
+   "autoPlay": false,
+   "kind": "page",
+   "text": [
+    "ما تبقّى لم يكن فلزًا أصلًا، بل مسحوقًا جافًا."
+   ],
+   "textStyle": {
+    "charsPerSecond": 18,
+    "holdMs": 3000,
+    "panel": {
+     "width": 0.34,
+     "position": [
+      0,
+      0.3,
+      0.1
+     ]
+    }
+   },
+   "hintsPanel": {
+    "width": 0.5,
+    "position": [
+     0,
+     -0.34,
+     0.1
+    ],
+    "enter": {
+     "type": "pop",
+     "duration": 500
+    }
+   },
+   "audio": "assets/media/audio/p084-cat.mp3",
+   "hotspots": [
+    {
+     "label": "القطة بالنظارة",
+     "text": "ما تبقّى لم يكن فلزًا أصلًا، بل مسحوقًا جافًا.",
+     "audio": "assets/media/audio/p084-cat.mp3",
+     "rect": [
+      -0.2503,
+      -0.4342,
+      0.1354,
+      0.1651
+     ]
+    }
+   ]
+  },
+  {
+   "targetIndex": 7,
+   "title": "الدرس الأول: هرم الطاقة — صفحة ٧٢",
+   "kind": "page",
+   "holdMs": 6000,
+   "autoPlay": false,
+   "hotspots": [
+    {
+     "label": "المنتجون (النباتات)",
+     "text": "النباتات هي أول مستوى في الهرم: بتصنع غذاءها بنفسها من ضوء الشمس.",
+     "audio": "assets/media/audio/pyr-producers.mp3",
+     "rect": [
+      -0.208,
+      0.08,
+      0.3512,
+      0.1079
+     ],
+     "motion": {
+      "type": "sway",
+      "amp": 3,
+      "speed": 1
+     }
+    },
+    {
+     "label": "المستهلكات الأولية (آكلات الأعشاب)",
+     "text": "الأرنب والغزال والفأر بيتغذّوا على النباتات مباشرة.",
+     "audio": "assets/media/audio/pyr-primary.mp3",
+     "rect": [
+      -0.153,
+      0.1519,
+      0.237,
+      0.0762
+     ],
+     "motion": {
+      "type": "hop",
+      "amp": 0.012,
+      "speed": 1.1
+     }
+    },
+    {
+     "label": "المستهلكات الثانوية (آكلات اللحوم)",
+     "text": "الثعبان والثعلب والطيور بيتغذّوا على آكلات الأعشاب.",
+     "audio": "assets/media/audio/pyr-secondary.mp3",
+     "rect": [
+      -0.0789,
+      0.207,
+      0.1354,
+      0.0614
+     ],
+     "motion": {
+      "type": "slither",
+      "amp": 3,
+      "speed": 1.2
+     }
+    },
+    {
+     "label": "المفترسات العليا",
+     "text": "النسر في قمة الهرم، ومفيش كائن بيتغذّى عليه في السلسلة دي.",
+     "audio": "assets/media/audio/pyr-top.mp3",
+     "rect": [
+      -0.0451,
+      0.2577,
+      0.0973,
+      0.0487
+     ],
+     "motion": {
+      "type": "flap",
+      "amp": 0.03,
+      "speed": 1.4
+     }
+    }
+   ],
+   "energyPath": {
+    "label": "مسار الطاقة",
+    "text": "الطاقة بتنتقل من مستوى للي فوقه، وبتقلّ كل ما طلعنا."
+   },
+   "hintsPanel": {
+    "width": 0.5,
+    "position": [
+     0,
+     -0.34,
+     0.1
+    ],
+    "enter": {
+     "type": "pop",
+     "duration": 500
+    }
+   },
+   "animals": [
+    {
+     "name": "rabbit",
+     "src": "assets/media/animals/rabbit.png",
+     "aspect": 1.0597,
+     "size": 0.0601,
+     "position": [
+      -0.1229,
+      0.0461,
+      0.045
+     ],
+     "motion": {
+      "type": "hop",
+      "amp": 0.012,
+      "speed": 1.4
+     },
+     "level": 1
+    },
+    {
+     "name": "deer",
+     "src": "assets/media/animals/deer.png",
+     "aspect": 0.7684,
+     "size": 0.0618,
+     "position": [
+      0.0083,
+      0.0588,
+      0.045
+     ],
+     "motion": {
+      "type": "walk",
+      "amp": 0.01,
+      "speed": 0.8
+     },
+     "level": 1
+    },
+    {
+     "name": "mouse",
+     "src": "assets/media/animals/mouse.png",
+     "aspect": 1.0,
+     "size": 0.0398,
+     "position": [
+      0.065,
+      0.0631,
+      0.045
+     ],
+     "motion": {
+      "type": "run",
+      "amp": 0.012,
+      "speed": 1.8
+     },
+     "level": 1
+    },
+    {
+     "name": "hopper",
+     "src": "assets/media/animals/hopper.png",
+     "aspect": 1.931,
+     "size": 0.0474,
+     "position": [
+      -0.0582,
+      0.0834,
+      0.045
+     ],
+     "motion": {
+      "type": "hop",
+      "amp": 0.01,
+      "speed": 1.6
+     },
+     "level": 1
+    },
+    {
+     "name": "snake",
+     "src": "assets/media/animals/snake.png",
+     "aspect": 1.5405,
+     "size": 0.0482,
+     "position": [
+      -0.0789,
+      0.1604,
+      0.045
+     ],
+     "motion": {
+      "type": "slither",
+      "amp": 4,
+      "speed": 1.2
+     },
+     "level": 2
+    },
+    {
+     "name": "fox",
+     "src": "assets/media/animals/fox.png",
+     "aspect": 1.0,
+     "size": 0.0525,
+     "position": [
+      0.0121,
+      0.171,
+      0.045
+     ],
+     "motion": {
+      "type": "run",
+      "amp": 0.01,
+      "speed": 1.2
+     },
+     "level": 2
+    },
+    {
+     "name": "bird",
+     "src": "assets/media/animals/bird.png",
+     "aspect": 1.119,
+     "size": 0.0398,
+     "position": [
+      -0.0239,
+      0.1921,
+      0.045
+     ],
+     "motion": {
+      "type": "flap",
+      "amp": 0.05,
+      "speed": 1.6
+     },
+     "level": 2
+    },
+    {
+     "name": "eagle",
+     "src": "assets/media/animals/eagle.png",
+     "aspect": 1.6167,
+     "size": 0.0821,
+     "position": [
+      -0.0239,
+      0.2463,
+      0.045
+     ],
+     "motion": {
+      "type": "flap",
+      "amp": 0.04,
+      "speed": 1.1
+     },
+     "level": 3
+    }
+   ],
+   "autoplay": {
     "enabled": true,
-    "repo": "Abosheetah/ar-book",
-    "branch": "main",
-    "folder": "assets/media/lessons",
-    "cacheMinutes": 10,
-    "defaults": {
-      "size": 0.55,
-      "position": [
-        0,
-        0.22,
-        0.08
-      ]
-    }
+    "resume": true
+   },
+   "energyArrow": {
+    "x": -0.2249,
+    "y0": -0.0195,
+    "y1": 0.2218,
+    "width": 0.028,
+    "height": 0.07
+   }
   }
+ ],
+ "autoDiscover": {
+  "enabled": true,
+  "repo": "Abosheetah/ar-book",
+  "branch": "main",
+  "folder": "assets/media/lessons",
+  "cacheMinutes": 10,
+  "defaults": {
+   "size": 0.55,
+   "position": [
+    0,
+    0.22,
+    0.08
+   ]
+  }
+ }
 }

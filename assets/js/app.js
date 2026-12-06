@@ -583,27 +583,25 @@
       }
 
       (t.animals || []).forEach(function (an, k) {
+        if (an.cover && an.cover.src) {
+          assets += '<img id="actex-' + ti + '-' + k + '" src="' + an.cover.src + '" crossorigin="anonymous">';
+          inner += '<a-plane id="ac-' + ti + '-' + k + '" width="' + an.cover.size + '" height="' + (an.cover.size / (an.cover.aspect || 1)) + '"' +
+                   ' position="' + vec(an.cover.position) + '" visible="false"' +
+                   ' material="shader: flat; transparent: true; opacity: 1; side: double; alphaTest: 0.02; depthWrite: false; src: #actex-' + ti + '-' + k + '"></a-plane>';
+        }
         assets += '<img id="atex-' + ti + '-' + k + '" src="' + an.src + '" crossorigin="anonymous">';
         inner += '<a-plane id="an-' + ti + '-' + k + '" class="animal" width="' + an.size + '" height="' + (an.size / (an.aspect || 1)) + '"' +
                  ' position="' + vec(an.position) + '" visible="false"' +
                  ' material="shader: flat; transparent: true; opacity: 0; side: double; alphaTest: 0.02; depthWrite: false; src: #atex-' + ti + '-' + k + '"></a-plane>';
       });
 
-      if ((t.hotspots || []).length > 1) {
-        inner += '<a-plane id="energy-' + ti + '" width="0.10" height="0.20" position="0 0 0.06" visible="false"' +
-                 ' material="shader: flat; transparent: true; opacity: 0.95; side: double; color: #22d3a6; depthTest: false"></a-plane>';
+      var ea = t.energyArrow || { x: -0.225, y0: -0.025, y1: 0.20, width: 0.028, height: 0.07 };
+      if ((t.hotspots || []).length > 1 && t.energyArrow !== false) {
+        assets += '<img id="etex-' + ti + '" src="' + (ea.src || 'assets/media/ui/energy-arrow.png') + '" crossorigin="anonymous">';
+        inner += '<a-plane id="energy-' + ti + '" width="' + ea.width + '" height="' + ea.height + '"' +
+                 ' position="' + vec([ea.x, ea.y0, 0.06]) + '" visible="false"' +
+                 ' material="shader: flat; transparent: true; opacity: 0.95; side: double; alphaTest: 0.03; depthWrite: false; depthTest: false; src: #etex-' + ti + '"></a-plane>';
       }
-      (t.hotspots || []).forEach(function (h, k) {
-        var r = h.rect;
-        inner +=
-          '<a-plane id="hs-' + ti + '-' + k + '" class="hotspot" data-ti="' + ti + '" data-hs="' + k + '"' +
-          ' width="' + r[2] + '" height="' + r[3] + '"' +
-          ' position="' + vec([r[0], r[1], 0.03]) + '"' +
-          ' visible="false"' +
-          ' material="shader: flat; transparent: true; opacity: 0.18; side: double; color: #22d3a6; depthTest: false"' +
-          ' animation__pulse="property: material.opacity; from: 0.08; to: 0.32; dir: alternate; loop: true; dur: 1200; easing: easeInOutSine">' +
-          '</a-plane>';
-      });
 
       inner += '<a-entity id="hint-' + ti + '" billboard position="' + vec(t.hintsPanel.position) + '" visible="false"></a-entity>';
 
@@ -1400,15 +1398,12 @@
     if (!elx) return;
     elx.removeAttribute('animation__energy');
     if (!on) { elx.setAttribute('visible', false); state.energyOn = false; return; }
-    var hs = t.hotspots || [];
-    var lo = hs[0].rect, hi = hs[hs.length - 1].rect;
-    var y0 = lo[1], y1 = hi[1] + hi[3];
-    var x = hi[0];
+    var ea = t.energyArrow || { x: -0.225, y0: -0.025, y1: 0.20 };
     elx.setAttribute('visible', true);
-    elx.setAttribute('position', vec([x, y0, 0.06]));
+    elx.setAttribute('position', vec([ea.x, ea.y0, 0.06]));
     elx.setAttribute('animation__energy',
-      'property: position; from: ' + vec([x, y0, 0.06]) + '; to: ' + vec([x, y1, 0.06]) +
-      '; dur: 2800; loop: true; easing: linear');
+      'property: position; from: ' + vec([ea.x, ea.y0, 0.06]) + '; to: ' + vec([ea.x, ea.y1, 0.06]) +
+      '; dur: 2600; loop: true; easing: linear');
     state.energyOn = true;
   }
 
@@ -1416,6 +1411,8 @@
     elx.removeAttribute('animation__am');
     if (!on) { elx.setAttribute('visible', false); return; }
     elx.setAttribute('visible', true);
+    var om = elx.getObject3D('mesh');
+    if (om && om.material) om.material.opacity = 1;
     var p = an.position, m = an.motion || {}, sp = num(m.speed, 1);
     elx.setAttribute('position', vec(p));
     elx.setAttribute('rotation', '0 0 0');
@@ -1437,6 +1434,27 @@
       var f = 1 + num(m.amp, 0.06);
       elx.setAttribute('animation__am', 'property: scale; from: 1 1 1; to: ' + f + ' ' + f + ' 1' +
         '; dir: alternate; loop: true; dur: ' + Math.round(420 / sp) + '; easing: easeInOutSine');
+    } else if (m.type === 'swim' || m.type === 'drift') {
+      var w2 = num(m.amp, 0.02);
+      elx.setAttribute('animation__am', 'property: position; from: ' + vec([p[0] - w2 / 2, p[1] + w2 * 0.18, p[2]]) +
+        '; to: ' + vec([p[0] + w2 / 2, p[1] - w2 * 0.10, p[2]]) +
+        '; dir: alternate; loop: true; dur: ' + Math.round(1500 / sp) + '; easing: easeInOutSine');
+    } else if (m.type === 'rot') {
+      var r2 = num(m.amp, 3);
+      elx.setAttribute('animation__am', 'property: rotation; from: 0 0 ' + (-r2) + '; to: 0 0 ' + r2 +
+        '; dir: alternate; loop: true; dur: ' + Math.round(1300 / sp) + '; easing: easeInOutSine');
+    } else if (m.type === 'turn') {
+      var t2 = num(m.amp, 6);
+      elx.setAttribute('animation__am', 'property: rotation; from: 0 ' + (-t2) + ' 0; to: 0 ' + t2 + ' 0' +
+        '; dir: alternate; loop: true; dur: ' + Math.round(1900 / sp) + '; easing: easeInOutSine');
+    } else if (m.type === 'bob') {
+      var b2 = num(m.amp, 0.008);
+      elx.setAttribute('animation__am', 'property: position; from: ' + vec(p) + '; to: ' + vec([p[0], p[1] + b2, p[2]]) +
+        '; dir: alternate; loop: true; dur: ' + Math.round(750 / sp) + '; easing: easeInOutSine');
+    } else if (m.type === 'pulse') {
+      var q2 = 1 + num(m.amp, 0.05);
+      elx.setAttribute('animation__am', 'property: scale; from: 1 1 1; to: ' + q2 + ' ' + q2 + ' 1' +
+        '; dir: alternate; loop: true; dur: ' + Math.round(950 / sp) + '; easing: easeInOutSine');
     }
   }
 
@@ -1444,7 +1462,9 @@
     (t.animals || []).forEach(function (an, k) {
       var elx = byId('an-' + t.targetIndex + '-' + k);
       if (!elx) return;
-      var want = on && an.level === level;
+      var want = on && (an.persist === true || an.level === level);
+      var cv = byId('ac-' + t.targetIndex + '-' + k);
+      if (cv) cv.setAttribute('visible', want);
       animalMotion(elx, an, want);
       if (want) {
         var node = elx.object3D;
@@ -1452,6 +1472,16 @@
         var m = elx.getObject3D('mesh');
         if (m && m.material) m.material.opacity = 1;
       }
+    });
+  }
+
+  function showAllAnimals(t, on) {
+    (t.animals || []).forEach(function (an, k) {
+      var elx = byId('an-' + t.targetIndex + '-' + k);
+      if (!elx) return;
+      var cv = byId('ac-' + t.targetIndex + '-' + k);
+      if (cv) cv.setAttribute('visible', on);
+      animalMotion(elx, an, on);
     });
   }
 
@@ -1478,7 +1508,9 @@
     el.scanHint.classList.add('hidden');
     state.activeHotspot = h; h.target = t; h.k = i;
     t.lines = [h.text];
-    t.textStyle.panel.position = [h.rect[0], h.rect[1] + h.rect[3] / 2 + 0.11, 0.10];
+    var tp = h.textPos || t.textPos || null;
+    if (tp) t.textStyle.panel.position = [tp[0], tp[1], tp[2] === undefined ? 0.10 : tp[2]];
+    else if (h.rect) t.textStyle.panel.position = [h.rect[0], h.rect[1] + h.rect[3] / 2 + 0.11, 0.10];
     state.twDone = {};
     startTypewriter(t);
     var dur = 4200;
@@ -1491,7 +1523,7 @@
   }
 
   function finishSequence(t) {
-    showAnimals(t, -1, true);
+    showAllAnimals(t, true);
     t.hotspots.forEach(function (_, k) { motionOn(t, k, false); });
     toggleEnergy(t, false);
     state.seq = { t: t, i: t.hotspots.length - 1, active: false };
@@ -1546,7 +1578,9 @@
     var eb = byId('energyBtn');
     if (eb) eb.style.display = (t.hotspots.length > 1) ? '' : 'none';
     t.lines = [h.text];
-    t.textStyle.panel.position = [h.rect[0], h.rect[1] + h.rect[3] / 2 + 0.11, 0.10];
+    var tp = h.textPos || t.textPos || null;
+    if (tp) t.textStyle.panel.position = [tp[0], tp[1], tp[2] === undefined ? 0.10 : tp[2]];
+    else if (h.rect) t.textStyle.panel.position = [h.rect[0], h.rect[1] + h.rect[3] / 2 + 0.11, 0.10];
     state.twDone = {};
     startTypewriter(t);
   }
