@@ -83,70 +83,132 @@
     } catch (e) { /* التخزين ممتلئ أو متوقف */ }
   }
 
-  function listRepoFolder(ad) {
-    var key = 'ls:' + ad.repo + ':' + ad.branch + ':' + ad.folder;
+  function listRepoTree(ad) {
+    var key = 'tree:' + ad.repo + ':' + ad.branch;
     var cached = cacheGet(key);
     if (cached) return Promise.resolve(cached);
-    var url = 'https://api.github.com/repos/' + ad.repo + '/contents/' + encodeURI(ad.folder) +
-      '?ref=' + encodeURIComponent(ad.branch || 'main');
-    var timeout = new Promise(function (resolve) { setTimeout(function () { resolve(null); }, 5000); });
+    var url = 'https://api.github.com/repos/' + ad.repo + '/git/trees/' +
+      encodeURIComponent(ad.branch || 'main') + '?recursive=1';
+    var timeout = new Promise(function (resolve) { setTimeout(function () { resolve(null); }, 6000); });
     var req = fetch(url, { headers: { 'Accept': 'application/vnd.github+json' } })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (list) {
-        if (!Array.isArray(list)) return null;
-        var files = list.filter(function (f) { return f.type === 'file'; })
-          .map(function (f) { return { name: f.name, path: f.path, size: f.size }; });
-        cacheSet(key, files, ad.cacheMinutes || 10);
-        return files;
+      .then(function (data) {
+        if (!data || !Array.isArray(data.tree)) return null;
+        var paths = data.tree.filter(function (x) { return x.type === 'blob'; })
+          .map(function (x) { return x.path; });
+        cacheSet(key, paths, ad.cacheMinutes || 10);
+        return paths;
       })
       .catch(function () { return null; });
     return Promise.race([req, timeout]);
   }
 
-  function slidesFromFiles(t, files, ad) {
-    var names = [t.lesson].concat(t.lessonAliases || []).filter(Boolean);
-    if (!names.length) return [];
-    var defs = ad.defaults || {};
-    return files
-      .filter(function (f) { return /\.(png|jpe?g|webp|gif|avif)$/i.test(f.name); })
-      .filter(function (f) { return lessonMatches(f.name, names); })
-      .sort(function (a, b) { return naturalCompare(a.name, b.name); })
-      .map(function (f, i) {
-        var base = f.name.replace(/\.[^.]+$/, '');
-        var caption = base;
-        names.forEach(function (l) {
-          var idx = normAr(base).indexOf(normAr(l));
-          if (idx === 0) caption = base.slice(base.length - (base.length - l.length)).replace(/^[\s\-_\u060C,]+/, '');
+  function readRaw(ad, path) {
+    var url = 'https://raw.githubusercontent.com/' + ad.repo + '/' +
+      encodeURIComponent(ad.branch || 'main') + '/' + path.split('/').map(encodeURIComponent).join('/');
+    return fetch(url).then(function (r) { return r.ok ? r.text() : null; }).catch(function () { return null; });
+  }
+
+  function parseLessonText(txt) {
+    var out = [];
+    String(txt || '').split(/\r?\n/).forEach(function (line) {
+      var l = line.trim();
+      if (!l || /^#/.test(l) || /^\|/.test(l)) return;
+      l = l.replace(/^[-*\u2022\u25CF\d+\.\)]+\s*/, '').trim();
+      if (!l) return;
+      if (l.length > 200) {
+        l.split(/(?<=[.!?\u061F])\s+/).forEach(function (sent) {
+          var x = sent.trim();
+          if (x.length > 3) out.push(x);
         });
-        return {
-          type: 'image',
-          src: f.path,
-          caption: caption || base,
-          size: defs.size,
-          position: defs.position,
-          rotation: defs.rotation,
-          enter: defs.enter,
-          idle: defs.idle,
-          order: i
-        };
-      });
+      } else {
+        out.push(l);
+      }
+    });
+    return out.slice(0, 12);
+  }
+
+  function distribute(list, n) {
+    var out = [];
+    for (var i = 0; i < n; i++) out.push([]);
+    if (!n) return out;
+    list.forEach(function (h, i) { out[i % n].push(h); });
+    return out;
+  }
+
+  function lessonFiles(paths, t, ad) {
+    var prefix = String(ad.folder || 'assets/media/lessons').replace(/\/+$/, '') + '/';
+    var names = [t.lesson].concat(t.lessonAliases || []).filter(Boolean).map(normAr);
+    return paths.filter(function (p) {
+      if (p.indexOf(prefix) !== 0) return false;
+      var rel = p.slice(prefix.length);
+      var segs = rel.split('/');
+      var hay = normAr(segs.slice(0, -1).join(' ') + ' ' + segs[segs.length - 1]);
+      return names.some(function (n) { return n && hay.indexOf(n) !== -1; });
+    });
+  }
+
+  function captionFor(path, t) {
+    var base = path.split('/').pop().replace(/\.[^.]+$/, '');
+    var names = [t.lesson].concat(t.lessonAliases || []).filter(Boolean);
+    names.forEach(function (l) {
+      var re = new RegExp('^' + l.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*[-_\u060C,]*\\s*', 'i');
+      base = base.replace(re, '');
+    });
+    base = base.replace(/^[\s\-_\u060C,]+/, '').trim();
+    return /^\d+$/.test(base) ? '' : base;
   }
 
   function applyLessonDiscovery(cfg, targets) {
     var ad = cfg.autoDiscover;
     if (!ad || ad.enabled === false || !ad.repo) return Promise.resolve();
-    var jobs = targets.filter(function (t) { return t.lesson || (t.lessonAliases || []).length; })
-      .map(function (t) {
-        return listRepoFolder(ad).then(function (files) {
-          if (!files) return;
-          var found = slidesFromFiles(t, files, ad);
-          if (found.length) {
-            t.slides = found;
-            t.discovered = found.length;
-          }
-        });
-      });
-    return Promise.all(jobs);
+    var wanted = targets.filter(function (t) {
+      return t.lesson || (t.lessonAliases || []).length;
+    });
+    if (!wanted.length) return Promise.resolve();
+
+    return listRepoTree(ad).then(function (paths) {
+      if (!paths) return;
+      return Promise.all(wanted.map(function (t) {
+        var mine = lessonFiles(paths, t, ad);
+        var imgs = mine.filter(function (p) { return /\.(png|jpe?g|webp|gif|avif)$/i.test(p); })
+          .sort(naturalCompare);
+        var texts = mine.filter(function (p) { return /\.(txt|md)$/i.test(p); })
+          .sort(function (a, b) {
+            var score = function (p) { return /(hints|text|الدرس|نص)/i.test(p) ? 0 : 1; };
+            return score(a) - score(b) || naturalCompare(a, b);
+          });
+        if (!imgs.length) return null;
+
+        var defs = ad.defaults || {};
+        var build = function (hintSets) {
+          t.slides = imgs.map(function (p, i) {
+            return {
+              type: 'image',
+              src: p,
+              caption: captionFor(p, t),
+              size: defs.size,
+              position: defs.position,
+              rotation: defs.rotation,
+              enter: defs.enter,
+              idle: defs.idle,
+              hints: hintSets ? hintSets[i] : (t.hints || [])
+            };
+          });
+          t.discovered = imgs.length;
+          if (texts.length) t.hintsSource = texts[0];
+        };
+
+        if (texts.length) {
+          return readRaw(ad, texts[0]).then(function (txt) {
+            var hints = parseLessonText(txt);
+            build(hints.length ? distribute(hints, imgs.length) : null);
+          });
+        }
+        build(null);
+        return null;
+      }));
+    }).catch(function () { /* اختياري */ });
   }
 
   /* ================= الإعدادات ================= */

@@ -21,3 +21,15 @@ node tools/pdf-page.mjs كتاب.pdf scan "دورة الماء"
 
 أسهل طريقة من غير أي تنصيب: [مُجمِّع صور MindAR](https://hiukim.github.io/mind-ar-js-doc/tools/compile) في المتصفح.
 ارفع صور الصفحات بالترتيب، نزّل `targets.mind`، وحطّه في `assets/targets/book.mind`.
+
+## import-lesson.mjs
+
+يستورد فولدر درس كامل (صور + ملف نص) جوه `assets/media/lessons/<اسم الدرس>/`:
+
+```bash
+node tools/import-lesson.mjs ~/Downloads/"الدرس الأول" "الدرس الأول"
+```
+
+- بيرتّب الصور ويسميها `01.png`, `02.png` … (ترتيب طبيعي).
+- بيحوّل ملف النص (txt / md / docx) لـ`hints.txt` — سطر لكل تلميح.
+- بيطبع أوامر git الجاهزة للرفع.
