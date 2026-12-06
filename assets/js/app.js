@@ -534,6 +534,9 @@
           ' material="shader: flat; transparent: true; opacity: 0; side: double; alphaTest: 0.04; depthWrite: false; src: #ctex-' + ti + '-' + si + '">' +
           '</a-plane>';
       });
+      if (spriteList.length && t.lines && t.lines.length) {
+        inner += '<a-entity id="ctext-' + ti + '" billboard position="' + vec(t.textStyle.panel.position) + '" visible="false"></a-entity>';
+      }
       if (false && t.sprite && t.sprite.src) {
         var psw = t.sprite.size;
         var psh = psw / (t.sprite.aspect || 1);

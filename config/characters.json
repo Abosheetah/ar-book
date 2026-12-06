@@ -1,45 +1,4 @@
 {
-  "targets": [
-    {
-      "targetIndex": 4,
-      "kind": "character",
-      "slug": "demo-cat",
-      "title": "القطة القارئة",
-      "lesson": "",
-      "page": 0,
-      "sprite": {
-        "src": "assets/media/sprites/demo-cat.png",
-        "size": 0.62,
-        "position": [
-          0,
-          0.02,
-          0.06
-        ],
-        "idle": {
-          "type": "breathe",
-          "amplitude": 0.03,
-          "speed": 0.9
-        }
-      },
-      "text": [
-        "مرحبًا! أنا القطة اللي بتحب تقرا.",
-        "قرّب الكاميرا وخلي الصفحة في النور."
-      ],
-      "textStyle": {
-        "charsPerSecond": 18,
-        "holdMs": 2600,
-        "panel": {
-          "width": 0.62,
-          "position": [
-            0,
-            0.34,
-            0.1
-          ]
-        }
-      },
-      "audio": "assets/media/audio/demo-cat.wav",
-      "needsReview": false,
-      "targetNote": "هدف من منطقة الصفحة (القطة + البالونة + نص مطبوع) مش الرسمة لوحدها"
-    }
-  ]
+  "targets": [],
+  "note": "الشخصيات بقت جوه config/targets.json. الملف ده بيتولّد من tools/characters.py للمراجعة فقط."
 }
