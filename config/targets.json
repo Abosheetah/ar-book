@@ -12,9 +12,9 @@
         "السلاسل الغذائية",
         "السلسلة الغذائية"
       ],
-      "title": "الدرس الأول: السلاسل الغذائية — صفحة ٦٢",
+      "title": "تجربة الشخصية ثلاثية الأبعاد (صفحة ٦٢)",
       "holdMs": 6000,
-      "autoPlay": true,
+      "autoPlay": false,
       "hintsPanel": {
         "width": 0.62,
         "position": [
@@ -26,7 +26,253 @@
           "type": "slide",
           "duration": 500
         }
-      }
+      },
+      "rig": {
+        "cycleMs": 4200,
+        "canvas": [
+          540,
+          605
+        ],
+        "size": [
+          0.26,
+          0.291
+        ],
+        "origin": [
+          0.1,
+          -0.3
+        ],
+        "parts": [
+          {
+            "id": "tail",
+            "src": "assets/media/rigs/demo-cat/tail.png",
+            "size": 0.26,
+            "pivot": [
+              110,
+              510
+            ],
+            "z": 0.001,
+            "position": [
+              0.1,
+              -0.3,
+              0.001
+            ]
+          },
+          {
+            "id": "body",
+            "src": "assets/media/rigs/demo-cat/body.png",
+            "size": 0.26,
+            "pivot": [
+              270,
+              302
+            ],
+            "z": 0.002,
+            "position": [
+              0.1,
+              -0.3,
+              0.002
+            ]
+          },
+          {
+            "id": "book",
+            "src": "assets/media/rigs/demo-cat/book.png",
+            "size": 0.26,
+            "pivot": [
+              275,
+              460
+            ],
+            "z": 0.003,
+            "position": [
+              0.1,
+              -0.3,
+              0.003
+            ]
+          },
+          {
+            "id": "arm_left",
+            "src": "assets/media/rigs/demo-cat/arm_left.png",
+            "size": 0.26,
+            "pivot": [
+              160,
+              480
+            ],
+            "z": 0.004,
+            "position": [
+              0.1,
+              -0.3,
+              0.004
+            ]
+          },
+          {
+            "id": "arm_right",
+            "src": "assets/media/rigs/demo-cat/arm_right.png",
+            "size": 0.26,
+            "pivot": [
+              380,
+              480
+            ],
+            "z": 0.005,
+            "position": [
+              0.1,
+              -0.3,
+              0.005
+            ]
+          },
+          {
+            "id": "head",
+            "src": "assets/media/rigs/demo-cat/head.png",
+            "size": 0.26,
+            "pivot": [
+              275,
+              350
+            ],
+            "z": 0.006,
+            "position": [
+              0.1,
+              -0.3,
+              0.006
+            ]
+          },
+          {
+            "id": "eyes_open",
+            "src": "assets/media/rigs/demo-cat/eyes_open.png",
+            "size": 0.26,
+            "pivot": [
+              275,
+              330
+            ],
+            "z": 0.007,
+            "position": [
+              0.1,
+              -0.3,
+              0.007
+            ]
+          },
+          {
+            "id": "eyes_closed",
+            "src": "assets/media/rigs/demo-cat/eyes_closed.png",
+            "size": 0.26,
+            "pivot": [
+              275,
+              330
+            ],
+            "z": 0.0075,
+            "position": [
+              0.1,
+              -0.3,
+              0.0075
+            ]
+          }
+        ],
+        "clips": [
+          {
+            "name": "breathe",
+            "loop": true,
+            "tracks": [
+              {
+                "part": "body",
+                "property": "scale",
+                "from": [
+                  1,
+                  1,
+                  1
+                ],
+                "to": [
+                  1,
+                  1.02,
+                  1
+                ],
+                "dur": 2400,
+                "dir": "alternate"
+              }
+            ]
+          },
+          {
+            "name": "headTurn",
+            "loop": true,
+            "tracks": [
+              {
+                "part": "head",
+                "property": "rotation",
+                "from": [
+                  0,
+                  0,
+                  -5
+                ],
+                "to": [
+                  0,
+                  0,
+                  5
+                ],
+                "dur": 1800,
+                "dir": "alternate"
+              }
+            ]
+          },
+          {
+            "name": "pageFlip",
+            "loop": false,
+            "tracks": [
+              {
+                "part": "arm_right",
+                "property": "rotation",
+                "from": [
+                  0,
+                  0,
+                  0
+                ],
+                "to": [
+                  0,
+                  0,
+                  -22
+                ],
+                "dur": 500,
+                "dir": "normal",
+                "loop": false
+              }
+            ]
+          },
+          {
+            "name": "bookTilt",
+            "loop": true,
+            "tracks": [
+              {
+                "part": "book",
+                "property": "rotation",
+                "from": [
+                  0,
+                  0,
+                  -2
+                ],
+                "to": [
+                  0,
+                  0,
+                  2
+                ],
+                "dur": 1600,
+                "dir": "alternate"
+              }
+            ]
+          }
+        ]
+      },
+      "demo": true,
+      "text": [
+        "أنا القطة، بشتغل بالـ2.5D rig.",
+        "بقرا، برمش، وبلف راسي."
+      ],
+      "textStyle": {
+        "charsPerSecond": 18,
+        "holdMs": 2600,
+        "panel": {
+          "width": 0.55,
+          "position": [
+            0,
+            0.3,
+            0.12
+          ]
+        }
+      },
+      "audio": "assets/media/audio/demo-cat.wav"
     },
     {
       "targetIndex": 1,
@@ -73,10 +319,10 @@
         "charsPerSecond": 18,
         "holdMs": 2600,
         "panel": {
-          "width": 0.5,
+          "width": 0.55,
           "position": [
             0,
-            -0.52,
+            0.3,
             0.12
           ]
         }
@@ -89,117 +335,132 @@
           605
         ],
         "size": [
-          0.126,
-          0.141
+          0.26,
+          0.291
         ],
         "origin": [
-          -0.203,
-          -0.529
+          -0.16,
+          -0.34
         ],
         "parts": [
           {
             "id": "tail",
             "src": "assets/media/rigs/demo-cat/tail.png",
-            "size": 0.126,
+            "size": 0.26,
             "pivot": [
               110,
               510
             ],
             "z": 0.001,
             "position": [
-              -0.203,
-              -0.529,
+              -0.16,
+              -0.34,
               0.001
             ]
           },
           {
             "id": "body",
             "src": "assets/media/rigs/demo-cat/body.png",
-            "size": 0.126,
+            "size": 0.26,
             "pivot": [
               270,
               302
             ],
             "z": 0.002,
             "position": [
-              -0.203,
-              -0.529,
+              -0.16,
+              -0.34,
               0.002
             ]
           },
           {
             "id": "book",
             "src": "assets/media/rigs/demo-cat/book.png",
-            "size": 0.126,
+            "size": 0.26,
             "pivot": [
               275,
               460
             ],
             "z": 0.003,
             "position": [
-              -0.203,
-              -0.529,
+              -0.16,
+              -0.34,
               0.003
             ]
           },
           {
             "id": "arm_left",
             "src": "assets/media/rigs/demo-cat/arm_left.png",
-            "size": 0.126,
+            "size": 0.26,
             "pivot": [
               160,
               480
             ],
             "z": 0.004,
             "position": [
-              -0.203,
-              -0.529,
+              -0.16,
+              -0.34,
               0.004
             ]
           },
           {
             "id": "arm_right",
             "src": "assets/media/rigs/demo-cat/arm_right.png",
-            "size": 0.126,
+            "size": 0.26,
             "pivot": [
               380,
               480
             ],
             "z": 0.005,
             "position": [
-              -0.203,
-              -0.529,
+              -0.16,
+              -0.34,
               0.005
             ]
           },
           {
             "id": "head",
             "src": "assets/media/rigs/demo-cat/head.png",
-            "size": 0.126,
+            "size": 0.26,
             "pivot": [
               275,
               350
             ],
             "z": 0.006,
             "position": [
-              -0.203,
-              -0.529,
+              -0.16,
+              -0.34,
               0.006
             ]
           },
           {
             "id": "eyes_open",
             "src": "assets/media/rigs/demo-cat/eyes_open.png",
-            "size": 0.126,
+            "size": 0.26,
             "pivot": [
               275,
               330
             ],
             "z": 0.007,
             "position": [
-              -0.203,
-              -0.529,
+              -0.16,
+              -0.34,
               0.007
+            ]
+          },
+          {
+            "id": "eyes_closed",
+            "src": "assets/media/rigs/demo-cat/eyes_closed.png",
+            "size": 0.26,
+            "pivot": [
+              275,
+              330
+            ],
+            "z": 0.0075,
+            "position": [
+              -0.16,
+              -0.34,
+              0.0075
             ]
           }
         ],

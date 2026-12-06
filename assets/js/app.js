@@ -426,16 +426,36 @@
       var inner = '';
 
       if (t.rig && t.rig.parts && t.rig.parts.length) {
-        t.rig.parts.forEach(function (rp, k) {
-          var ph = rp.size / (rp.aspect || 1);
+        var cw = (t.rig.canvas && t.rig.canvas[0]) || 540;
+        var chh = (t.rig.canvas && t.rig.canvas[1]) || 605;
+        var RW = num((t.rig.size && t.rig.size[0]), 0.126);
+        var RH = num((t.rig.size && t.rig.size[1]), 0.141);
+        var org = t.rig.origin || [0, 0];
+        var byId2 = {};
+        t.rig.parts.forEach(function (rp) { byId2[rp.id] = rp; });
+        var k = 0;
+        t.rig.parts.forEach(function (rp) {
+          if (rp.id === 'eyes_open' || rp.id === 'eyes_closed') return;
+          var piv = rp.pivot || [cw / 2, chh / 2];
+          var plx = (piv[0] / cw - 0.5) * RW;
+          var ply = (0.5 - piv[1] / chh) * RH;
+          var parentPos = [org[0] + plx, org[1] + ply, num(rp.z, 0.001 * (k + 1))];
+          rp._parentPos = parentPos;
+          rp._childPos = [-plx, -ply, 0];
           assets += '<img id="rtex-' + ti + '-' + k + '" src="' + rp.src + '" crossorigin="anonymous">';
-          inner +=
-            '<a-plane id="rig-' + ti + '-' + rp.id + '"' +
-            ' width="' + rp.size + '" height="' + ph + '"' +
-            ' position="' + vec(rp.position) + '" rotation="' + vec(rp.rotation) + '"' +
-            ' visible="false"' +
-            ' material="shader: flat; transparent: true; opacity: 0; side: double; alphaTest: 0.04; depthWrite: false; src: #rtex-' + ti + '-' + k + '">' +
-            '</a-plane>';
+          var child = '<a-plane id="rigp-' + ti + '-' + rp.id + '" width="' + RW + '" height="' + RH + '"' +
+            ' position="' + vec(rp._childPos) + '"' +
+            ' material="shader: flat; transparent: true; opacity: 0; side: double; alphaTest: 0.02; depthWrite: false; src: #rtex-' + ti + '-' + k + '"></a-plane>';
+          if (rp.id === 'head' && byId2.eyes_open && byId2.eyes_closed) {
+            var eo = byId2.eyes_open, ec = byId2.eyes_closed;
+            assets += '<img id="rtex-' + ti + '-eo" src="' + eo.src + '" crossorigin="anonymous">';
+            assets += '<img id="rtex-' + ti + '-ec" src="' + ec.src + '" crossorigin="anonymous">';
+            var ez = num(eo.z, 0.007);
+            child += '<a-plane id="rige-' + ti + '-open" width="' + RW + '" height="' + RH + '" position="0 0 ' + (ez - parentPos[2]).toFixed(4) + '" material="shader: flat; transparent: true; opacity: 0; side: double; alphaTest: 0.02; depthWrite: false; src: #rtex-' + ti + '-eo"></a-plane>';
+            child += '<a-plane id="rige-' + ti + '-closed" width="' + RW + '" height="' + RH + '" position="0 0 ' + (ez - parentPos[2] + 0.0005).toFixed(4) + '" visible="false" material="shader: flat; transparent: true; opacity: 0; side: double; alphaTest: 0.02; depthWrite: false; src: #rtex-' + ti + '-ec"></a-plane>';
+          }
+          inner += '<a-entity id="rig-' + ti + '-' + rp.id + '" position="' + vec(parentPos) + '" visible="false">' + child + '</a-entity>';
+          k += 1;
         });
         inner += '<a-entity id="ctext-' + ti + '" billboard position="' + vec(t.textStyle.panel.position) + '" visible="false"></a-entity>';
         anchors += '<a-entity id="anchor-' + ti + '" mindar-image-target="targetIndex: ' + ti + '">' + inner + '</a-entity>';
@@ -822,6 +842,11 @@
       var elx = byId('rig-' + t.targetIndex + '-' + tr.part);
       if (!elx) return;
       var prop = tr.property || 'rotation';
+      var LIM = { head: 6, arm_left: 25, arm_right: 25, book: 3, tail: 12 };
+      if (prop === 'rotation' && LIM[tr.part] !== undefined) {
+        var lim = LIM[tr.part];
+        tr.to = (tr.to || [0, 0, 0]).map(function (v) { return Math.max(-lim, Math.min(lim, v)); });
+      }
       var fmt = function (v) {
         return prop === 'rotation' ? vec(v.map(function (x) { return x * DEG; })) : vec(v);
       };
@@ -850,18 +875,33 @@
   }
 
   function showRig(t) {
+    var ti = t.targetIndex;
     (t.rig.parts || []).forEach(function (rp, k) {
-      var elx = byId('rig-' + t.targetIndex + '-' + rp.id);
-      if (!elx) return;
-      elx.setAttribute('visible', true);
-      var node = elx.object3D;
-      node.userData.basePosition = new AFRAME.THREE.Vector3(rp.position[0], rp.position[1], rp.position[2]);
-      node.userData.baseRotation = new AFRAME.THREE.Vector3(rp.rotation[0] * DEG, rp.rotation[1] * DEG, rp.rotation[2] * DEG);
-      node.userData.baseScale = new AFRAME.THREE.Vector3(1, 1, 1);
-      node.position.set(rp.position[0], rp.position[1], rp.position[2]);
-      node.rotation.set(rp.rotation[0] * DEG, rp.rotation[1] * DEG, rp.rotation[2] * DEG);
-      runEnter(elx, { enter: { type: 'pop', duration: 520, delay: 70 * k } });
+      var parent = byId('rig-' + ti + '-' + rp.id);
+      if (!parent) return;
+      parent.setAttribute('visible', true);
+      var pp = rp._parentPos || [0, 0, 0];
+      parent.object3D.position.set(pp[0], pp[1], pp[2]);
+      parent.object3D.rotation.set(0, 0, 0);
+      parent.object3D.scale.set(1, 1, 1);
+      var child = byId('rigp-' + ti + '-' + rp.id);
+      if (child) runEnter(child, { enter: { type: 'pop', duration: 520, delay: 60 * k } });
     });
+    var eo = byId('rige-' + ti + '-open');
+    var ec = byId('rige-' + ti + '-closed');
+    if (eo) runEnter(eo, { enter: { type: 'pop', duration: 520, delay: 60 * (t.rig.parts.length) } });
+    if (ec) ec.setAttribute('visible', false);
+    clearInterval(state.blinkTimer);
+    if (eo && ec) {
+      state.blinkTimer = setInterval(function () {
+        ec.setAttribute('visible', true);
+        eo.setAttribute('visible', false);
+        setTimeout(function () {
+          ec.setAttribute('visible', false);
+          eo.setAttribute('visible', true);
+        }, 130);
+      }, 3000);
+    }
     playClip(t, null);
     cycleClips(t);
   }
@@ -1131,7 +1171,9 @@
     stopAllAudio();
     stopTypewriter();
     clearInterval(state.clipTimer);
+    clearInterval(state.blinkTimer);
     state.clipTimer = null;
+    state.blinkTimer = null;
     if (state.current && state.current.target.rig) {
       var rti = state.current.target.targetIndex;
       (state.current.target.rig.parts || []).forEach(function (rp) {
