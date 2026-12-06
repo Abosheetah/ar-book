@@ -19,11 +19,20 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 
-const [src, lesson] = process.argv.slice(2);
+const args = process.argv.slice(2);
+const flags = {};
+const positional = [];
+for (let i = 0; i < args.length; i++) {
+  if (args[i] === '--min-width') flags.minWidth = parseInt(args[++i], 10);
+  else if (args[i] === '--no-upscale') flags.noUpscale = true;
+  else positional.push(args[i]);
+}
+const [src, lesson] = positional;
 if (!src || !lesson) {
-  console.error('الاستخدام: node tools/import-lesson.mjs <فولدر الدرس> "<اسم الدرس>"');
+  console.error('الاستخدام: node tools/import-lesson.mjs <فولدر الدرس> "<اسم الدرس>" [--min-width 800] [--no-upscale]');
   process.exit(1);
 }
+const MIN_WIDTH = flags.minWidth || 800;
 if (!fs.existsSync(src)) {
   console.error('مش لاقي الفولدر: ' + src);
   process.exit(1);
@@ -56,12 +65,64 @@ if (!images.length) {
 const outDir = path.join('assets', 'media', 'lessons', lesson);
 fs.mkdirSync(outDir, { recursive: true });
 
+// ---------- فحص الدقة ----------
+function imageSize(file) {
+  const buf = fs.readFileSync(file);
+  if (buf.length > 24 && buf.slice(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) {
+    return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) };
+  }
+  if (buf.length > 4 && buf[0] === 0xff && buf[1] === 0xd8) {
+    let i = 2;
+    while (i < buf.length - 9) {
+      if (buf[i] !== 0xff) { i++; continue; }
+      const m = buf[i + 1];
+      const len = buf.readUInt16BE(i + 2);
+      if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) {
+        return { w: buf.readUInt16BE(i + 7), h: buf.readUInt16BE(i + 5) };
+      }
+      i += 2 + len;
+    }
+  }
+  return null;
+}
+
+function tryUpscale(file) {
+  for (const tool of ['magick', 'convert']) {
+    try {
+      execFileSync(tool, [file, '-filter', 'Lanczos', '-resize', '200%', '-unsharp', '0x0.8+0.5+0.02', file], { stdio: 'ignore' });
+      return true;
+    } catch (e) { /* جرّب الأداة التانية */ }
+  }
+  return false;
+}
+
+const lowRes = [];
 images.forEach((file, i) => {
   const ext = path.extname(file).toLowerCase().replace('.jpeg', '.jpg');
   const name = String(i + 1).padStart(2, '0') + ext;
-  fs.copyFileSync(file, path.join(outDir, name));
-  console.log('✔ ' + name + '  ←  ' + path.basename(file));
+  const dest = path.join(outDir, name);
+  fs.copyFileSync(file, dest);
+
+  const size = imageSize(dest);
+  let note = '';
+  if (size && size.w < MIN_WIDTH) {
+    if (!flags.noUpscale && tryUpscale(dest)) {
+      const after = imageSize(dest);
+      note = '  ⚠️ دقة واطية (' + size.w + 'px) → اترفعت لـ' + (after ? after.w : '?') + 'px (تحسين شكلي بس)';
+      lowRes.push(path.basename(file));
+    } else {
+      note = '  ⚠️ دقة واطية (' + size.w + 'px) — محتاج نسخة أصلية أحسن';
+      lowRes.push(path.basename(file));
+    }
+  }
+  console.log('✔ ' + name + '  ←  ' + path.basename(file) + (size ? '  [' + size.w + '×' + size.h + ']' : '') + note);
 });
+
+if (lowRes.length) {
+  console.log('\n⚠️ صور دقتها أقل من ' + MIN_WIDTH + 'px: ' + lowRes.join('، '));
+  console.log('   الـupscale بيحسّن الشكل على الشاشة بس، مش بيضيف تفاصيل للتتبّع.');
+  console.log('   الأفضل: نسخة أصلية بدقة أعلى (من الكتاب/المصدر الأصلي أو صورة أوضح).');
+}
 
 function docxToText(file) {
   const xml = execFileSync('unzip', ['-p', file, 'word/document.xml'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
