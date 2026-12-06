@@ -274,6 +274,16 @@ node compile.mjs ...                             # يعيد بناء الـ.mind
 magick page-068.png -resize 1280x -contrast-stretch 1%x1% -sharpen 0x1 -quality 96 target-hi.jpg
 ```
 
+
+### الأصوات
+
+كل هدف أو شخصية تقدر يكون ليها صوت في `config/characters.json` أو `config/targets.json`:
+
+- `"audio": "assets/media/audio/<slug>.mp3"` — صوت واحد بيتشغّل أول ما الهدف يتعرّف.
+- `"audioSeq": ["...cat.mp3", "...dog.mp3"]` — أكتر من صوت ورا بعض (لما يكون فيه أكتر من شخصية على نفس الصفحة).
+
+الأصوات محفوظة MP3 في `assets/media/audio/` بأسماء الشخصيات. المتصفح مش بيسمح بالتشغيل التلقائي، فالمستخدم لازم يدوس «🔈 شغّل الصوت» مرة واحدة الأول.
+
 ## حل المشاكل
 
 | المشكلة | الحل |

@@ -1068,6 +1068,7 @@
   function collectAudioSrcs() {
     var out = [];
     state.targets.forEach(function (t) {
+      (t.audioSeq || []).forEach(function (x) { if (x && out.indexOf(x) === -1) out.push(x); });
       if (t.audio && out.indexOf(t.audio) === -1) out.push(t.audio);
       (t.slides || []).forEach(function (s) {
         if (s.audio && out.indexOf(s.audio) === -1) out.push(s.audio);
@@ -1089,12 +1090,40 @@
   }
 
   function stopAllAudio() {
+    clearTimeout(state.audioSeqTimer);
+    state.audioQueue = null;
     if (!state.audios) return;
     Object.keys(state.audios).forEach(function (k) {
       var a = state.audios[k];
-      if (a && !a.paused) { try { a.pause(); } catch (e) {} }
+      if (!a) return;
+      a.onended = null;
+      if (!a.paused) { try { a.pause(); } catch (e) {} }
     });
     state.currentAudioSrc = null;
+  }
+
+  function playSequence(list) {
+    if (!list || !list.length) return;
+    stopAllAudio();
+    state.audioQueue = list.slice();
+    var next = function () {
+      if (!state.audioQueue || !state.audioQueue.length) return;
+      var src = state.audioQueue.shift();
+      var a = audioFor(src);
+      if (!a) return;
+      try {
+        a.currentTime = 0;
+        a.loop = false;
+        a.onended = function () {
+          clearTimeout(state.audioSeqTimer);
+          state.audioSeqTimer = setTimeout(next, 450);
+        };
+        var pr = a.play();
+        if (pr && pr.catch) pr.catch(function () {});
+        state.currentAudioSrc = src;
+      } catch (e) {}
+    };
+    next();
   }
 
   function playAudio(src, loop) {
@@ -1112,6 +1141,12 @@
 
   function playForTarget(t, slide) {
     if (!state.soundOn || !t) return;
+    if (t.audioSeq && t.audioSeq.length) {
+      if (state.audioQueue && state.audioQueue.length) return;
+      if (state.currentAudioSrc && state.audios && state.audios[state.currentAudioSrc] && !state.audios[state.currentAudioSrc].paused) return;
+      playSequence(t.audioSeq);
+      return;
+    }
     var src = (slide && slide.audio) || t.audio;
     if (!src) return;
     if (state.currentAudioSrc === src && state.audios && state.audios[src] && !state.audios[src].paused) return;
