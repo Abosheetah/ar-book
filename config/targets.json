@@ -770,6 +770,210 @@
         "assets/media/audio/p082-cat.mp3",
         "assets/media/audio/p082-dog.mp3"
       ]
+    },
+    {
+      "targetIndex": 4,
+      "title": "الدرس الأول: كيف ترتبط الكائنات الحية من خلال الهواء والماء — صفحة ٦٤",
+      "lesson": "الدرس الأول",
+      "page": 64,
+      "holdMs": 6000,
+      "autoPlay": false,
+      "kind": "page",
+      "sprites": [
+        {
+          "src": "assets/media/sprites/p064-hen.png",
+          "size": 0.3,
+          "position": [
+            0,
+            0.1,
+            0.06
+          ],
+          "anchorBottom": true,
+          "enter": {
+            "type": "pop",
+            "duration": 620
+          },
+          "idle": {
+            "type": "sway",
+            "amplitude": 5,
+            "speed": 0.9
+          }
+        }
+      ],
+      "text": [
+        "ترتبط الكائنات الحية، والهواء، والماء بعضها ببعض بروابط غير مرئية."
+      ],
+      "textStyle": {
+        "charsPerSecond": 18,
+        "holdMs": 3000,
+        "panel": {
+          "width": 0.52,
+          "position": [
+            0,
+            0.52,
+            0.12
+          ]
+        }
+      },
+      "characters": [
+        {
+          "slug": "p064-hen",
+          "page": 64,
+          "text": [
+            "ترتبط الكائنات الحية، والهواء، والماء بعضها ببعض بروابط غير مرئية."
+          ],
+          "audio": null,
+          "needsReview": true
+        }
+      ],
+      "hintsPanel": {
+        "width": 0.5,
+        "position": [
+          0,
+          -0.34,
+          0.1
+        ],
+        "enter": {
+          "type": "pop",
+          "duration": 500
+        }
+      }
+    },
+    {
+      "targetIndex": 5,
+      "title": "الدرس الثاني: ما الذي يذوب في محلول شفاف — صفحة ٧٦",
+      "lesson": "الدرس الثاني",
+      "page": 76,
+      "holdMs": 6000,
+      "autoPlay": false,
+      "kind": "page",
+      "sprites": [
+        {
+          "src": "assets/media/sprites/p076-catdog.png",
+          "size": 0.34,
+          "position": [
+            0,
+            0.1,
+            0.06
+          ],
+          "anchorBottom": true,
+          "enter": {
+            "type": "pop",
+            "duration": 620
+          },
+          "idle": {
+            "type": "sway",
+            "amplitude": 5,
+            "speed": 0.9
+          }
+        }
+      ],
+      "text": [
+        "هل يمكننا استخراج ما ذاب من المحلول؟"
+      ],
+      "textStyle": {
+        "charsPerSecond": 18,
+        "holdMs": 3000,
+        "panel": {
+          "width": 0.52,
+          "position": [
+            0,
+            0.52,
+            0.12
+          ]
+        }
+      },
+      "characters": [
+        {
+          "slug": "p076-catdog",
+          "page": 76,
+          "text": [
+            "هل يمكننا استخراج ما ذاب من المحلول؟"
+          ],
+          "audio": null,
+          "needsReview": true
+        }
+      ],
+      "hintsPanel": {
+        "width": 0.5,
+        "position": [
+          0,
+          -0.34,
+          0.1
+        ],
+        "enter": {
+          "type": "pop",
+          "duration": 500
+        }
+      }
+    },
+    {
+      "targetIndex": 6,
+      "title": "الدرس الثالث: تبخير السائل المذاب — صفحة ٨٤",
+      "lesson": "الدرس الثالث",
+      "page": 84,
+      "holdMs": 6000,
+      "autoPlay": false,
+      "kind": "page",
+      "sprites": [
+        {
+          "src": "assets/media/sprites/p084-cat.png",
+          "size": 0.3,
+          "position": [
+            0,
+            0.1,
+            0.06
+          ],
+          "anchorBottom": true,
+          "enter": {
+            "type": "pop",
+            "duration": 620
+          },
+          "idle": {
+            "type": "sway",
+            "amplitude": 5,
+            "speed": 0.9
+          }
+        }
+      ],
+      "text": [
+        "ما تبقّى لم يكن فلزًا أصلًا، بل مسحوقًا جافًا."
+      ],
+      "textStyle": {
+        "charsPerSecond": 18,
+        "holdMs": 3000,
+        "panel": {
+          "width": 0.52,
+          "position": [
+            0,
+            0.52,
+            0.12
+          ]
+        }
+      },
+      "characters": [
+        {
+          "slug": "p084-cat",
+          "page": 84,
+          "text": [
+            "ما تبقّى لم يكن فلزًا أصلًا، بل مسحوقًا جافًا."
+          ],
+          "audio": null,
+          "needsReview": true
+        }
+      ],
+      "hintsPanel": {
+        "width": 0.5,
+        "position": [
+          0,
+          -0.34,
+          0.1
+        ],
+        "enter": {
+          "type": "pop",
+          "duration": 500
+        }
+      }
     }
   ],
   "autoDiscover": {
